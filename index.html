@@ -1,0 +1,1554 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Business Model Canvas</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue: #3B82F6;
+      --blue-dark: #2563EB;
+      --blue-light: #DBEAFE;
+      --purple: #8B5CF6;
+      --purple-light: #EDE9FE;
+      --green: #10B981;
+      --green-light: #D1FAE5;
+      --amber: #F59E0B;
+      --amber-light: #FEF3C7;
+      --red: #EF4444;
+      --red-light: #FEE2E2;
+      --lime: #84CC16;
+      --gray-50: #F9FAFB;
+      --gray-100: #F3F4F6;
+      --gray-200: #E5E7EB;
+      --gray-300: #D1D5DB;
+      --gray-400: #9CA3AF;
+      --gray-500: #6B7280;
+      --gray-600: #4B5563;
+      --gray-700: #374151;
+      --gray-800: #1F2937;
+      --gray-900: #111827;
+      --header-height: 58px;
+    }
+
+    html, body { height: 100%; overflow: hidden; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: #EFF2F7;
+      color: var(--gray-800);
+      font-size: 13px;
+    }
+
+    /* ===== APP LAYOUT ===== */
+    .app { display: flex; flex-direction: column; height: 100vh; }
+
+    /* ===== HEADER ===== */
+    .header {
+      height: var(--header-height);
+      background: white;
+      border-bottom: 1px solid var(--gray-200);
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+      z-index: 20;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-shrink: 0;
+    }
+
+    .logo-icon {
+      width: 34px;
+      height: 34px;
+      background: linear-gradient(135deg, var(--blue-dark), var(--purple));
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .logo-text h1 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--gray-900);
+      line-height: 1.1;
+    }
+    .logo-text span {
+      font-size: 10px;
+      color: var(--gray-400);
+      font-weight: 400;
+    }
+
+    .header-divider {
+      width: 1px;
+      height: 28px;
+      background: var(--gray-200);
+      flex-shrink: 0;
+    }
+
+    .project-input-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 0 0 260px;
+    }
+
+    .project-input-wrapper label {
+      font-size: 11px;
+      color: var(--gray-400);
+      white-space: nowrap;
+    }
+
+    #canvas-title {
+      flex: 1;
+      padding: 5px 10px;
+      border: 1px solid var(--gray-200);
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--gray-800);
+      outline: none;
+      background: var(--gray-50);
+      transition: border-color 0.2s, background 0.2s;
+    }
+    #canvas-title:focus {
+      border-color: var(--blue);
+      background: white;
+    }
+
+    .save-indicator {
+      font-size: 10px;
+      color: var(--green);
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      opacity: 0;
+      transition: opacity 0.4s;
+      white-space: nowrap;
+    }
+    .save-indicator.visible { opacity: 1; }
+
+    /* Overall score in header */
+    .header-score {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: 8px;
+    }
+    .header-score-label { font-size: 10px; color: var(--gray-500); }
+    .header-score-value {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--gray-900);
+      line-height: 1;
+    }
+    .header-score-bar {
+      width: 60px;
+      height: 5px;
+      background: var(--gray-200);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .header-score-bar-fill {
+      height: 100%;
+      border-radius: 3px;
+      background: var(--green);
+      transition: width 0.5s ease;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: auto;
+    }
+
+    .btn {
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--gray-200);
+      background: white;
+      color: var(--gray-700);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--gray-50); border-color: var(--gray-300); }
+    .btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+    .btn-primary {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: white;
+    }
+    .btn-primary:hover { background: var(--blue-dark); border-color: var(--blue-dark); }
+    .btn-primary.active { background: #1D4ED8; border-color: #1D4ED8; }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--gray-600);
+    }
+    .btn-ghost:hover { background: var(--gray-100); border-color: var(--gray-100); }
+
+    .btn-danger { color: var(--red); }
+    .btn-danger:hover { background: var(--red-light); border-color: #FECACA; }
+
+    /* ===== MAIN CONTENT ===== */
+    .main-content {
+      flex: 1;
+      display: flex;
+      overflow: hidden;
+    }
+
+    /* ===== CANVAS AREA ===== */
+    .canvas-area {
+      flex: 1;
+      overflow: auto;
+      padding: 14px;
+    }
+
+    /* ===== BMC GRID ===== */
+    .bmc-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      grid-template-rows: minmax(185px, 1fr) minmax(185px, 1fr) minmax(115px, 135px);
+      gap: 6px;
+      min-width: 900px;
+      min-height: 500px;
+      height: calc(100vh - var(--header-height) - 28px);
+    }
+
+    /* Grid placement */
+    .s-kp   { grid-column: 1 / 3;  grid-row: 1 / 3; }
+    .s-ka   { grid-column: 3 / 5;  grid-row: 1; }
+    .s-kr   { grid-column: 3 / 5;  grid-row: 2; }
+    .s-vp   { grid-column: 5 / 7;  grid-row: 1 / 3; }
+    .s-cr   { grid-column: 7 / 9;  grid-row: 1; }
+    .s-ch   { grid-column: 7 / 9;  grid-row: 2; }
+    .s-cs   { grid-column: 9 / 11; grid-row: 1 / 3; }
+    .s-cost { grid-column: 1 / 6;  grid-row: 3; }
+    .s-rev  { grid-column: 6 / 11; grid-row: 3; }
+
+    /* ===== SECTION CARD ===== */
+    .section {
+      background: white;
+      border-radius: 8px;
+      border: 1px solid var(--gray-200);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: box-shadow 0.2s, border-color 0.2s;
+      position: relative;
+    }
+    .section:hover { box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+    .section:focus-within { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(59,130,246,0.1); }
+
+    /* Color accent bars */
+    .s-kp .section-accent,
+    .s-ka .section-accent,
+    .s-kr .section-accent { background: var(--blue); }
+    .s-vp .section-accent { background: var(--purple); }
+    .s-cr .section-accent,
+    .s-ch .section-accent,
+    .s-cs .section-accent { background: var(--green); }
+    .s-cost .section-accent { background: var(--amber); }
+    .s-rev  .section-accent { background: var(--green); }
+
+    .section-accent {
+      height: 3px;
+      flex-shrink: 0;
+    }
+
+    .section-header {
+      padding: 7px 8px 5px;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      border-bottom: 1px solid var(--gray-100);
+      flex-shrink: 0;
+    }
+
+    .section-icon { font-size: 15px; flex-shrink: 0; margin-top: 1px; line-height: 1; }
+
+    .section-titles { flex: 1; min-width: 0; }
+    .section-title {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--gray-700);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .section-subtitle {
+      font-size: 9px;
+      color: var(--gray-400);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .section-header-right {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .quality-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gray-200);
+      transition: background 0.4s;
+      flex-shrink: 0;
+    }
+
+    .guide-btn {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gray-200);
+      background: transparent;
+      color: var(--gray-400);
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.15s;
+      line-height: 1;
+    }
+    .guide-btn:hover {
+      background: var(--blue);
+      color: white;
+      border-color: var(--blue);
+    }
+
+    .section-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .section textarea {
+      flex: 1;
+      width: 100%;
+      border: none;
+      outline: none;
+      resize: none;
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: var(--gray-700);
+      font-family: inherit;
+      padding: 7px 8px;
+      background: transparent;
+    }
+    .section textarea::placeholder {
+      color: var(--gray-300);
+      font-style: italic;
+      font-size: 11px;
+    }
+
+    .section-footer {
+      padding: 3px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      border-top: 1px solid var(--gray-100);
+      flex-shrink: 0;
+    }
+    .word-count {
+      font-size: 9px;
+      color: var(--gray-300);
+    }
+
+    /* ===== EVALUATION SIDEBAR ===== */
+    .eval-sidebar {
+      width: 0;
+      overflow: hidden;
+      transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      background: white;
+      border-left: 1px solid var(--gray-200);
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .eval-sidebar.open { width: 310px; }
+
+    .eval-content {
+      width: 310px;
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 14px;
+    }
+
+    .eval-header {
+      margin-bottom: 14px;
+    }
+    .eval-header h2 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--gray-900);
+    }
+    .eval-header p {
+      font-size: 11px;
+      color: var(--gray-400);
+      margin-top: 2px;
+    }
+
+    /* Donut score */
+    .score-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px;
+      background: var(--gray-50);
+      border-radius: 10px;
+      margin-bottom: 16px;
+      border: 1px solid var(--gray-100);
+    }
+
+    .score-donut {
+      position: relative;
+      width: 80px;
+      height: 80px;
+      flex-shrink: 0;
+    }
+    .score-donut svg { transform: rotate(-90deg); }
+    .score-donut .track {
+      fill: none;
+      stroke: var(--gray-100);
+      stroke-width: 7;
+    }
+    .score-donut .fill {
+      fill: none;
+      stroke-width: 7;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.7s cubic-bezier(0.4, 0, 0.2, 1), stroke 0.4s;
+    }
+    .score-donut .inner {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .score-pct {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--gray-900);
+      line-height: 1;
+    }
+    .score-pct span { font-size: 11px; }
+    .score-info h3 {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gray-800);
+    }
+    .score-info p {
+      font-size: 11px;
+      color: var(--gray-500);
+      margin-top: 3px;
+      line-height: 1.4;
+    }
+    .score-badge {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 10px;
+      font-weight: 600;
+    }
+
+    /* Section list */
+    .eval-section-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--gray-400);
+      margin: 0 0 6px;
+    }
+
+    .eval-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 7px;
+      border-radius: 7px;
+      cursor: pointer;
+      margin-bottom: 2px;
+      transition: background 0.15s;
+    }
+    .eval-item:hover { background: var(--gray-50); }
+    .eval-item:hover .eval-item-name { color: var(--blue); }
+
+    .eval-item-icon { font-size: 13px; flex-shrink: 0; }
+    .eval-item-body { flex: 1; min-width: 0; }
+    .eval-item-name {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--gray-700);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: color 0.15s;
+    }
+    .eval-item-bar {
+      height: 3px;
+      background: var(--gray-100);
+      border-radius: 2px;
+      margin-top: 3px;
+      overflow: hidden;
+    }
+    .eval-item-bar-fill {
+      height: 100%;
+      border-radius: 2px;
+      transition: width 0.5s ease, background 0.3s;
+    }
+    .eval-item-pct {
+      font-size: 10px;
+      font-weight: 700;
+      min-width: 26px;
+      text-align: right;
+    }
+
+    /* Recommendations */
+    .recs-list { margin-top: 6px; }
+    .rec-card {
+      display: flex;
+      gap: 8px;
+      padding: 9px 10px;
+      border-radius: 8px;
+      background: var(--gray-50);
+      border: 1px solid var(--gray-100);
+      margin-bottom: 5px;
+    }
+    .rec-icon { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+    .rec-body { font-size: 11px; color: var(--gray-600); line-height: 1.45; }
+    .rec-body strong { color: var(--gray-800); display: block; margin-bottom: 1px; font-size: 11px; }
+
+    .eval-tip {
+      margin-top: 14px;
+      padding: 10px 12px;
+      background: var(--blue-light);
+      border-radius: 8px;
+      font-size: 11px;
+      color: #1E40AF;
+      line-height: 1.5;
+    }
+
+    /* ===== GUIDE MODAL ===== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-overlay.open { display: flex; }
+
+    .modal {
+      background: white;
+      border-radius: 14px;
+      padding: 0;
+      width: 100%;
+      max-width: 480px;
+      max-height: 85vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.25);
+      animation: modal-in 0.2s ease;
+    }
+    @keyframes modal-in {
+      from { opacity: 0; transform: scale(0.95) translateY(10px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-head {
+      padding: 20px 20px 16px;
+      border-bottom: 1px solid var(--gray-100);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .modal-head-icon { font-size: 28px; flex-shrink: 0; }
+    .modal-head-text { flex: 1; }
+    .modal-head-text h2 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--gray-900);
+    }
+    .modal-head-text p {
+      font-size: 12px;
+      color: var(--gray-400);
+      margin-top: 2px;
+    }
+    .modal-close {
+      width: 30px;
+      height: 30px;
+      border: none;
+      background: var(--gray-100);
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 18px;
+      color: var(--gray-500);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s;
+      flex-shrink: 0;
+    }
+    .modal-close:hover { background: var(--gray-200); }
+
+    .modal-body {
+      overflow-y: auto;
+      padding: 16px 20px 20px;
+    }
+
+    .modal-desc {
+      font-size: 13px;
+      color: var(--gray-600);
+      line-height: 1.55;
+      margin-bottom: 16px;
+    }
+
+    .modal-section { margin-bottom: 14px; }
+    .modal-section-title {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--gray-400);
+      margin-bottom: 8px;
+    }
+    .question-list { list-style: none; }
+    .question-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 7px 0;
+      font-size: 13px;
+      color: var(--gray-700);
+      border-bottom: 1px solid var(--gray-100);
+      line-height: 1.45;
+    }
+    .question-list li:last-child { border-bottom: none; }
+    .question-arrow {
+      color: var(--blue);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .modal-tip {
+      padding: 11px 13px;
+      background: #EFF6FF;
+      border-left: 3px solid var(--blue);
+      border-radius: 0 8px 8px 0;
+      font-size: 12px;
+      color: #1E40AF;
+      line-height: 1.5;
+    }
+    .modal-tip strong { font-weight: 700; }
+
+    /* Current content preview in modal */
+    .modal-current {
+      padding: 10px 12px;
+      background: var(--gray-50);
+      border-radius: 8px;
+      font-size: 12px;
+      color: var(--gray-600);
+      line-height: 1.5;
+      margin-bottom: 14px;
+      border: 1px solid var(--gray-100);
+      max-height: 100px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+    }
+    .modal-current-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--gray-400);
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    /* ===== NOTIFICATION TOAST ===== */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      padding: 10px 16px;
+      background: var(--gray-800);
+      color: white;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      z-index: 200;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: all 0.25s;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== COMPLETION BANNER ===== */
+    .completion-banner {
+      display: none;
+      position: fixed;
+      top: 70px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, #059669, #10B981);
+      color: white;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 50;
+      box-shadow: 0 8px 24px rgba(16,185,129,0.4);
+      animation: bounce-in 0.4s ease;
+    }
+    @keyframes bounce-in {
+      0% { opacity: 0; transform: translateX(-50%) scale(0.9); }
+      60% { transform: translateX(-50%) scale(1.03); }
+      100% { opacity: 1; transform: translateX(-50%) scale(1); }
+    }
+    .completion-banner.show { display: block; }
+
+    /* ===== PRINT STYLES ===== */
+    @media print {
+      :root { --header-height: 0px; }
+      .header-actions, .eval-sidebar, .guide-btn, .section-footer { display: none !important; }
+      .main-content { display: block; }
+      .header { padding: 8px 16px; box-shadow: none; }
+      .canvas-area { padding: 8px; overflow: visible; }
+      .bmc-grid {
+        height: auto !important;
+        grid-template-rows: 180px 180px 120px;
+      }
+      body { background: white; overflow: visible; }
+      html, body { height: auto; overflow: visible; }
+      .app { height: auto; }
+      .section { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <div class="logo">
+      <div class="logo-icon">🗂️</div>
+      <div class="logo-text">
+        <h1>Business Model Canvas</h1>
+        <span>Strategie-Assistent</span>
+      </div>
+    </div>
+
+    <div class="header-divider"></div>
+
+    <div class="project-input-wrapper">
+      <label for="canvas-title">Projekt:</label>
+      <input type="text" id="canvas-title" placeholder="Projektname eingeben…" autocomplete="off">
+      <span class="save-indicator" id="save-indicator">✓ Gespeichert</span>
+    </div>
+
+    <div class="header-divider"></div>
+
+    <!-- Overall score -->
+    <div class="header-score" id="header-score">
+      <div>
+        <div class="header-score-label">Vollständigkeit</div>
+        <div class="header-score-bar">
+          <div class="header-score-bar-fill" id="header-score-bar" style="width: 0%;"></div>
+        </div>
+      </div>
+      <div class="header-score-value" id="header-score-value">0%</div>
+    </div>
+
+    <div class="header-actions">
+      <button class="btn btn-primary" id="eval-btn" onclick="toggleEval()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+        Bewertung
+      </button>
+      <button class="btn" onclick="window.print()" title="Drucken">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        Drucken
+      </button>
+      <button class="btn" onclick="exportJSON()" title="Als JSON exportieren">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Export
+      </button>
+      <button class="btn btn-danger" onclick="confirmReset()" title="Zurücksetzen">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 109-9M3 12H1m2 0l2-2m-2 2l2 2"/></svg>
+        Reset
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <div class="main-content">
+
+    <!-- Canvas Area -->
+    <div class="canvas-area">
+      <div class="bmc-grid" id="bmc-grid">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+
+    <!-- Evaluation Sidebar -->
+    <aside class="eval-sidebar" id="eval-sidebar">
+      <div class="eval-content" id="eval-content">
+        <!-- Rendered by JS -->
+      </div>
+    </aside>
+
+  </div>
+</div>
+
+<!-- ===== GUIDE MODAL ===== -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal" id="modal">
+    <!-- Rendered by JS -->
+  </div>
+</div>
+
+<!-- ===== TOAST ===== -->
+<div class="toast" id="toast"></div>
+
+<!-- ===== COMPLETION BANNER ===== -->
+<div class="completion-banner" id="completion-banner">🎉 Canvas vollständig ausgearbeitet!</div>
+
+<script>
+// =============================================================================
+// DATA: Section definitions
+// =============================================================================
+const SECTIONS = [
+  {
+    id: 'kp', cssClass: 's-kp',
+    title: 'Schlüsselpartner', subtitle: 'Key Partners', icon: '🤝',
+    placeholder: 'Wer sind Ihre wichtigsten Partner?\nWelche Lieferanten sind unverzichtbar?',
+    guide: {
+      description: 'Das Netzwerk aus Lieferanten und Partnern, die Ihr Geschäftsmodell zum Laufen bringen. Partnerschaften helfen, Risiken zu reduzieren und Ressourcen zu optimieren.',
+      questions: [
+        'Wer sind Ihre wichtigsten Partner und Allianzen?',
+        'Wer sind Ihre wichtigsten Lieferanten?',
+        'Welche Schlüsselressourcen beziehen Sie von Partnern?',
+        'Welche Schlüsselaktivitäten führen Partner aus?',
+        'Warum gehen Sie diese Partnerschaften ein? (Optimierung, Risikoreduktion, Ressourcenzugang)',
+        'Welche Partnerschaften sind strategisch unverzichtbar?'
+      ],
+      tip: 'Motivationen für Partnerschaften: Optimierung & Skaleneffekte, Risiko- und Unsicherheitsreduktion, Zugang zu bestimmten Ressourcen und Aktivitäten (z.B. Lizenzen, Knowhow).'
+    }
+  },
+  {
+    id: 'ka', cssClass: 's-ka',
+    title: 'Schlüsselaktivitäten', subtitle: 'Key Activities', icon: '⚙️',
+    placeholder: 'Welche Aktivitäten sind für Ihr Wertangebot unerlässlich?',
+    guide: {
+      description: 'Die wichtigsten Dinge, die Ihr Unternehmen tun muss, damit das Geschäftsmodell funktioniert und Wert geliefert wird.',
+      questions: [
+        'Welche Schlüsselaktivitäten erfordert Ihr Wertangebot?',
+        'Welche Aktivitäten sind für Ihre Vertriebskanäle notwendig?',
+        'Welche Aktivitäten sind für Ihre Kundenbeziehungen wichtig?',
+        'Welche Aktivitäten generieren Ihre Einnahmequellen?',
+        'Sind Ihre Aktivitäten eher Produktion, Problemlösung oder Plattform-/Netzwerkbetrieb?'
+      ],
+      tip: 'Kategorien: Produktion (Herstellung, Lieferung), Problemlösung (Beratung, Dienstleistungen), Plattform/Netzwerk (Betrieb und Wartung einer Plattform, z.B. Software).'
+    }
+  },
+  {
+    id: 'kr', cssClass: 's-kr',
+    title: 'Schlüsselressourcen', subtitle: 'Key Resources', icon: '🏗️',
+    placeholder: 'Welche Ressourcen benötigen Sie, um Ihren Wert zu liefern?',
+    guide: {
+      description: 'Die wichtigsten Vermögenswerte, die erforderlich sind, damit Ihr Geschäftsmodell funktioniert.',
+      questions: [
+        'Welche Schlüsselressourcen erfordert Ihr Wertangebot?',
+        'Welche physischen Ressourcen brauchen Sie? (Gebäude, Maschinen, Fahrzeuge)',
+        'Welche intellektuellen Ressourcen sind zentral? (Marken, Patente, Knowhow, Daten)',
+        'Welche menschlichen Ressourcen sind kritisch?',
+        'Welche finanziellen Ressourcen werden benötigt?',
+        'Welche Ressourcen beziehen Sie von Partnern?'
+      ],
+      tip: 'Ressourcentypen: Physisch (Fabriken, Logistik), Intellektuell (IP, Kundendaten), Menschlich (Talente, Expertise), Finanziell (Kapital, Kreditlinien, Aktienoptionen).'
+    }
+  },
+  {
+    id: 'vp', cssClass: 's-vp',
+    title: 'Wertangebote', subtitle: 'Value Propositions', icon: '💎',
+    placeholder: 'Welchen einzigartigen Wert schaffen Sie für Ihre Kunden?\nWelches Problem lösen Sie?',
+    guide: {
+      description: 'Das Bündel aus Produkten und Dienstleistungen, das für Ihr Kundensegment Wert schafft. Das Herzstück Ihres Geschäftsmodells.',
+      questions: [
+        'Welchen Wert liefern Sie an Ihre Kunden?',
+        'Welches Kundenproblem helfen Sie zu lösen?',
+        'Welches Kundenbedürfnis erfüllen Sie?',
+        'Was unterscheidet Sie wesentlich vom Wettbewerb?',
+        'Warum sollte der Kunde Sie und nicht die Konkurrenz wählen?',
+        'Was macht Ihr Angebot einzigartig (Neuheit, Preis, Design, Marke, Zugänglichkeit)?',
+        'Welche Jobs erledigt Ihr Angebot für den Kunden?'
+      ],
+      tip: 'Wertquellen: Neuheit, Leistung, Anpassung, Design, Marke/Status, Preis, Kosteneinsparung, Risikoreduktion, Zugänglichkeit, Bequemlichkeit/Benutzerfreundlichkeit.'
+    }
+  },
+  {
+    id: 'cr', cssClass: 's-cr',
+    title: 'Kundenbeziehungen', subtitle: 'Customer Relationships', icon: '❤️',
+    placeholder: 'Welche Art von Beziehung erwarten Ihre Kunden?',
+    guide: {
+      description: 'Die Arten von Beziehungen, die Ihr Unternehmen mit jedem Kundensegment aufbaut und pflegt.',
+      questions: [
+        'Welche Art von Beziehung erwartet jedes Kundensegment von Ihnen?',
+        'Welche Beziehungen haben Sie bereits aufgebaut?',
+        'Wie kostspielig sind diese Beziehungen für Sie?',
+        'Wie sind sie in Ihr restliches Geschäftsmodell integriert?',
+        'Liegt der Fokus auf Neukundengewinnung, Kundenbindung oder Upselling?',
+        'Wie persönlich oder automatisiert sollen die Beziehungen sein?'
+      ],
+      tip: 'Beziehungstypen: Persönliche Unterstützung, Dedizierter Ansprechpartner, Self-Service, Automatisierte Dienste (Empfehlungen), Communities, Co-Kreation (z.B. Kundenbewertungen, Open Innovation).'
+    }
+  },
+  {
+    id: 'ch', cssClass: 's-ch',
+    title: 'Kanäle', subtitle: 'Channels', icon: '📡',
+    placeholder: 'Wie erreichen Sie Ihre Kunden?\nWelche Vertriebskanäle nutzen Sie?',
+    guide: {
+      description: 'Wie Ihr Unternehmen mit den Kundensegmenten kommuniziert und das Wertangebot liefert.',
+      questions: [
+        'Über welche Kanäle möchten Ihre Kundensegmente erreicht werden?',
+        'Wie erreichen Sie Ihre Kunden heute schon?',
+        'Wie sind Ihre Kanäle integriert?',
+        'Welche Kanäle funktionieren am besten? Welche sind kosteneffizientester?',
+        'Wie lassen sich Kundenroutinen in Ihre Kanäle integrieren?',
+        'Nutzen Sie direkte oder indirekte Kanäle (eigene vs. Partner)?'
+      ],
+      tip: 'Kanalphasen: Bekanntheit → Bewertung → Kauf → Lieferung → After-Sales. Typen: Direkt (Eigener Vertrieb, Website) vs. Indirekt (Partner, Handel, App-Stores).'
+    }
+  },
+  {
+    id: 'cs', cssClass: 's-cs',
+    title: 'Kundensegmente', subtitle: 'Customer Segments', icon: '👥',
+    placeholder: 'Für wen schaffen Sie Wert?\nWer sind Ihre wichtigsten Kunden?',
+    guide: {
+      description: 'Die verschiedenen Gruppen von Personen oder Organisationen, die Sie ansprechen und bedienen möchten.',
+      questions: [
+        'Für wen schafft Ihr Unternehmen Wert?',
+        'Wer sind Ihre wichtigsten Kunden?',
+        'Was sind ihre Bedürfnisse, Verhaltensweisen und Eigenschaften?',
+        'Handelt es sich um Massenmarkt, Nischenmärkte oder segmentierte Märkte?',
+        'Welche Segmente sind am profitabelsten?',
+        'Wie groß ist Ihr adressierbarer Markt (TAM)?',
+        'Welche Kundenprobleme (Pains) und Ziele (Gains) haben sie?'
+      ],
+      tip: 'Typen: Massenmarkt (breite Zielgruppe), Nischenmarkt (spezialisiert), Segmentiert (unterschiedliche Bedürfnisse), Diversifiziert, Mehrseitige Märkte (Plattformen mit verschiedenen Nutzergruppen).'
+    }
+  },
+  {
+    id: 'cost', cssClass: 's-cost',
+    title: 'Kostenstruktur', subtitle: 'Cost Structure', icon: '💸',
+    placeholder: 'Welche Kosten entstehen bei Ihrem Geschäftsmodell? Welche Ressourcen und Aktivitäten sind am teuersten?',
+    guide: {
+      description: 'Alle Kosten, die bei der Ausführung Ihres Geschäftsmodells anfallen — von der Ressourcenbereitstellung bis zum Kundendienst.',
+      questions: [
+        'Welche wesentlichen Kosten entstehen in Ihrem Geschäftsmodell?',
+        'Welche Schlüsselressourcen sind am teuersten?',
+        'Welche Schlüsselaktivitäten sind am teuersten?',
+        'Welche Kosten sind fix, welche variabel?',
+        'Profitieren Sie von Skaleneffekten oder Verbundeffekten?',
+        'Ist Ihr Modell kostengetrieben (z.B. Budget Airlines) oder wertgetrieben (z.B. Luxus)?'
+      ],
+      tip: 'Fixkosten (gleichbleibend: Miete, Gehälter) vs. Variablekosten (skalieren mit Volumen: Materialkosten). Skaleneffekte senken Kosten bei steigendem Volumen. Verbundeffekte nutzen geteilte Ressourcen.'
+    }
+  },
+  {
+    id: 'rev', cssClass: 's-rev',
+    title: 'Einnahmequellen', subtitle: 'Revenue Streams', icon: '💰',
+    placeholder: 'Für welchen Wert zahlen Ihre Kunden? Wie generieren Sie Einnahmen?',
+    guide: {
+      description: 'Der Cashflow, den Ihr Unternehmen aus jedem Kundensegment generiert. Jede Einnahmequelle kann unterschiedliche Preismechanismen haben.',
+      questions: [
+        'Für welchen Wert sind Ihre Kunden wirklich bereit zu zahlen?',
+        'Wofür zahlen sie heute schon? Wie bezahlen sie aktuell?',
+        'Wie würden sie es bevorzugen zu bezahlen?',
+        'Wie viel trägt jede Einnahmequelle zum Gesamtumsatz bei?',
+        'Sind Ihre Einnahmen transaktional (einmalig) oder wiederkehrend?',
+        'Was ist Ihre Preisstrategie? (Festpreis, volumenabhängig, Auktion, etc.)'
+      ],
+      tip: 'Erlöstypen: Transaktionserlös (Kauf, Nutzungsgebühr), Wiederkehrend (Abonnement, Leasing, Lizenz). Preismechanismen: Festpreis, Verhandlung, Auktion, marktabhängig, volumenabhängig.'
+    }
+  }
+];
+
+// =============================================================================
+// STATE
+// =============================================================================
+let evalOpen = false;
+let saveTimer = null;
+let completionShown = false;
+
+// =============================================================================
+// SCORING
+// =============================================================================
+function wordCount(text) {
+  return text.trim().split(/\s+/).filter(w => w.length > 0).length;
+}
+
+function scoreSection(id) {
+  const el = document.getElementById('ta-' + id);
+  if (!el) return 0;
+  const content = el.value.trim();
+  if (!content) return 0;
+  const words = wordCount(content);
+  if (words < 3)  return 15;
+  if (words < 10) return 35;
+  if (words < 25) return 55;
+  if (words < 50) return 75;
+  return 95;
+}
+
+function scoreColor(score) {
+  if (score === 0)  return '#D1D5DB';
+  if (score < 35)   return '#EF4444';
+  if (score < 55)   return '#F59E0B';
+  if (score < 75)   return '#84CC16';
+  return '#10B981';
+}
+
+function scoreLabel(score) {
+  if (score === 0)  return { text: 'Leer',             color: '#9CA3AF' };
+  if (score < 35)   return { text: 'Sehr knapp',       color: '#EF4444' };
+  if (score < 55)   return { text: 'Begonnen',         color: '#F59E0B' };
+  if (score < 75)   return { text: 'Ausreichend',      color: '#84CC16' };
+  return              { text: 'Gut ausgearbeitet', color: '#10B981' };
+}
+
+function overallScore() {
+  const scores = SECTIONS.map(s => scoreSection(s.id));
+  return Math.round(scores.reduce((a, b) => a + b, 0) / scores.length);
+}
+
+function overallLabel(score) {
+  if (score === 0)  return 'Noch nicht begonnen';
+  if (score < 20)   return 'Gerade gestartet';
+  if (score < 40)   return 'In Entwicklung';
+  if (score < 60)   return 'Auf gutem Weg';
+  if (score < 80)   return 'Gut ausgearbeitet';
+  return 'Sehr vollständig';
+}
+
+// =============================================================================
+// RENDER GRID
+// =============================================================================
+function renderGrid() {
+  const grid = document.getElementById('bmc-grid');
+  grid.innerHTML = '';
+
+  SECTIONS.forEach(s => {
+    const el = document.createElement('div');
+    el.className = `section ${s.cssClass}`;
+    el.id = 'section-' + s.id;
+    el.innerHTML = `
+      <div class="section-accent"></div>
+      <div class="section-header">
+        <span class="section-icon">${s.icon}</span>
+        <div class="section-titles">
+          <div class="section-title">${s.title}</div>
+          <div class="section-subtitle">${s.subtitle}</div>
+        </div>
+        <div class="section-header-right">
+          <span class="quality-dot" id="dot-${s.id}"></span>
+          <button class="guide-btn" onclick="openGuide('${s.id}')" title="Leitfragen & Tipps">?</button>
+        </div>
+      </div>
+      <div class="section-body">
+        <textarea
+          id="ta-${s.id}"
+          placeholder="${s.placeholder}"
+          spellcheck="true"
+          oninput="onInput('${s.id}')"
+        ></textarea>
+      </div>
+      <div class="section-footer">
+        <span class="word-count" id="wc-${s.id}">0 Wörter</span>
+      </div>
+    `;
+    grid.appendChild(el);
+  });
+}
+
+// =============================================================================
+// INPUT HANDLER
+// =============================================================================
+function onInput(id) {
+  updateDot(id);
+  updateWordCount(id);
+  updateHeaderScore();
+  scheduleAutoSave();
+  if (evalOpen) renderEval();
+  checkCompletion();
+}
+
+function updateDot(id) {
+  const score = scoreSection(id);
+  const dot = document.getElementById('dot-' + id);
+  if (dot) dot.style.background = scoreColor(score);
+}
+
+function updateWordCount(id) {
+  const el = document.getElementById('ta-' + id);
+  const wc = document.getElementById('wc-' + id);
+  if (!el || !wc) return;
+  const words = wordCount(el.value);
+  wc.textContent = words === 1 ? '1 Wort' : `${words} Wörter`;
+  wc.style.color = words < 10 ? '#D1D5DB' : '#9CA3AF';
+}
+
+function updateHeaderScore() {
+  const score = overallScore();
+  const bar = document.getElementById('header-score-bar');
+  const val = document.getElementById('header-score-value');
+  if (bar) bar.style.width = score + '%';
+  if (bar) bar.style.background = scoreColor(score);
+  if (val) val.textContent = score + '%';
+  if (val) val.style.color = scoreColor(score);
+}
+
+function checkCompletion() {
+  if (completionShown) return;
+  const score = overallScore();
+  if (score >= 90) {
+    completionShown = true;
+    const banner = document.getElementById('completion-banner');
+    banner.classList.add('show');
+    setTimeout(() => banner.classList.remove('show'), 5000);
+  }
+}
+
+// =============================================================================
+// EVAL PANEL
+// =============================================================================
+function toggleEval() {
+  evalOpen = !evalOpen;
+  const sidebar = document.getElementById('eval-sidebar');
+  const btn = document.getElementById('eval-btn');
+  sidebar.classList.toggle('open', evalOpen);
+  btn.classList.toggle('active', evalOpen);
+  if (evalOpen) renderEval();
+}
+
+function renderEval() {
+  const score = overallScore();
+  const color = scoreColor(score);
+  const lbl = scoreLabel(score);
+  const recs = getRecommendations();
+
+  // SVG donut
+  const r = 30;
+  const circ = 2 * Math.PI * r;
+  const offset = circ - (score / 100) * circ;
+
+  const content = document.getElementById('eval-content');
+  content.innerHTML = `
+    <div class="eval-header">
+      <h2>Canvas-Bewertung</h2>
+      <p>Echtzeit-Analyse Ihres Geschäftsmodells</p>
+    </div>
+
+    <div class="score-wrapper">
+      <div class="score-donut">
+        <svg width="80" height="80" viewBox="0 0 80 80">
+          <circle class="track" cx="40" cy="40" r="${r}"/>
+          <circle class="fill" cx="40" cy="40" r="${r}"
+            stroke="${color}"
+            stroke-dasharray="${circ.toFixed(2)}"
+            stroke-dashoffset="${offset.toFixed(2)}"/>
+        </svg>
+        <div class="inner">
+          <div class="score-pct">${score}<span>%</span></div>
+        </div>
+      </div>
+      <div class="score-info">
+        <h3>${overallLabel(score)}</h3>
+        <p>${filledCount()} von ${SECTIONS.length} Bereichen ausgefüllt</p>
+        <span class="score-badge" style="background: ${color}22; color: ${color};">${lbl.text}</span>
+      </div>
+    </div>
+
+    <p class="eval-section-label">Bereiche im Detail</p>
+
+    ${SECTIONS.map(s => {
+      const sc = scoreSection(s.id);
+      const c = scoreColor(sc);
+      const l = scoreLabel(sc);
+      return `
+        <div class="eval-item" onclick="focusSection('${s.id}')" title="Zu '${s.title}' springen">
+          <span class="eval-item-icon">${s.icon}</span>
+          <div class="eval-item-body">
+            <div class="eval-item-name">${s.title}</div>
+            <div class="eval-item-bar">
+              <div class="eval-item-bar-fill" style="width: ${sc}%; background: ${c};"></div>
+            </div>
+          </div>
+          <span class="eval-item-pct" style="color: ${c};">${sc}%</span>
+        </div>
+      `;
+    }).join('')}
+
+    <p class="eval-section-label" style="margin-top: 16px;">Empfehlungen</p>
+    <div class="recs-list">
+      ${recs.length > 0
+        ? recs.map(r => `
+          <div class="rec-card">
+            <span class="rec-icon">${r.icon}</span>
+            <div class="rec-body">
+              <strong>${r.title}</strong>
+              ${r.text}
+            </div>
+          </div>
+        `).join('')
+        : `<div style="text-align:center; padding: 16px; color: var(--gray-400); font-size: 12px;">🎉 Exzellent ausgearbeitet!</div>`
+      }
+    </div>
+
+    <div class="eval-tip">
+      💡 <strong>Tipp:</strong> Klicken Sie auf einen Bereich, um direkt dorthin zu springen. Das <strong>?</strong> öffnet Leitfragen und Tipps.
+    </div>
+  `;
+}
+
+function filledCount() {
+  return SECTIONS.filter(s => scoreSection(s.id) > 0).length;
+}
+
+function getRecommendations() {
+  const recs = [];
+  const empty = SECTIONS.filter(s => scoreSection(s.id) === 0);
+
+  if (empty.length > 0) {
+    recs.push({
+      icon: '⚠️',
+      title: 'Fehlende Bereiche',
+      text: `${empty.length} Bereich${empty.length > 1 ? 'e sind' : ' ist'} noch leer: ${empty.slice(0, 3).map(s => s.title).join(', ')}${empty.length > 3 ? ' …' : ''}`
+    });
+  }
+
+  if (scoreSection('vp') < 55 || scoreSection('cs') < 55) {
+    recs.push({
+      icon: '🎯',
+      title: 'Kernelemente stärken',
+      text: 'Wertangebot und Kundensegmente sind das Fundament. Arbeiten Sie diese besonders präzise und detailliert aus.'
+    });
+  }
+
+  if (scoreSection('rev') < 40 || scoreSection('cost') < 40) {
+    recs.push({
+      icon: '💰',
+      title: 'Finanzmodell ausarbeiten',
+      text: 'Definieren Sie konkrete Einnahmequellen und analysieren Sie Ihre Kostenstruktur genau für ein tragfähiges Modell.'
+    });
+  }
+
+  const infraScore = (scoreSection('kp') + scoreSection('ka') + scoreSection('kr')) / 3;
+  if (infraScore < 40) {
+    recs.push({
+      icon: '🏗️',
+      title: 'Infrastruktur definieren',
+      text: 'Partner, Schlüsselaktivitäten und Ressourcen beschreiben, wie Sie Ihr Wertversprechen operativ umsetzen.'
+    });
+  }
+
+  const custScore = (scoreSection('cr') + scoreSection('ch')) / 2;
+  if (custScore < 40) {
+    recs.push({
+      icon: '📡',
+      title: 'Kundenzugang klären',
+      text: 'Wie erreichen Sie Ihre Kunden und wie sieht die Beziehung zu ihnen aus? Kanäle und Beziehungen definieren.'
+    });
+  }
+
+  const avg = overallScore();
+  if (avg >= 60) {
+    recs.push({
+      icon: '🔄',
+      title: 'Konsistenz prüfen',
+      text: 'Prüfen Sie, ob alle neun Bausteine konsistent zusammenpassen und sich gegenseitig stützen.'
+    });
+  }
+
+  return recs.slice(0, 4);
+}
+
+function focusSection(id) {
+  const el = document.getElementById('ta-' + id);
+  if (!el) return;
+  el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  setTimeout(() => el.focus(), 300);
+}
+
+// =============================================================================
+// GUIDE MODAL
+// =============================================================================
+function openGuide(id) {
+  const s = SECTIONS.find(x => x.id === id);
+  if (!s) return;
+
+  const ta = document.getElementById('ta-' + id);
+  const currentText = ta ? ta.value.trim() : '';
+  const score = scoreSection(id);
+  const lbl = scoreLabel(score);
+
+  document.getElementById('modal').innerHTML = `
+    <div class="modal-head">
+      <span class="modal-head-icon">${s.icon}</span>
+      <div class="modal-head-text">
+        <h2>${s.title}</h2>
+        <p>${s.subtitle} &nbsp;·&nbsp; <span style="color:${lbl.color}; font-weight:600;">${lbl.text}</span></p>
+      </div>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-desc">${s.guide.description}</p>
+
+      ${currentText ? `
+        <div class="modal-current-label">Ihr aktueller Inhalt</div>
+        <div class="modal-current">${escapeHtml(currentText)}</div>
+      ` : ''}
+
+      <div class="modal-section">
+        <div class="modal-section-title">Leitfragen</div>
+        <ul class="question-list">
+          ${s.guide.questions.map(q => `
+            <li>
+              <span class="question-arrow">→</span>
+              <span>${q}</span>
+            </li>
+          `).join('')}
+        </ul>
+      </div>
+
+      <div class="modal-tip">
+        <strong>💡 Praxis-Tipp:</strong> ${s.guide.tip}
+      </div>
+    </div>
+  `;
+
+  document.getElementById('modal-overlay').classList.add('open');
+}
+
+function closeModal(e) {
+  if (!e || e.target === document.getElementById('modal-overlay')) {
+    document.getElementById('modal-overlay').classList.remove('open');
+  }
+}
+
+function escapeHtml(text) {
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/\n/g, '<br>');
+}
+
+// =============================================================================
+// PERSIST (localStorage)
+// =============================================================================
+const STORAGE_KEY = 'bmc_v2';
+
+function scheduleAutoSave() {
+  if (saveTimer) clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveData, 1200);
+}
+
+function saveData() {
+  const data = {
+    v: 2,
+    title: document.getElementById('canvas-title').value,
+    savedAt: new Date().toISOString(),
+    sections: {}
+  };
+  SECTIONS.forEach(s => {
+    const el = document.getElementById('ta-' + s.id);
+    data.sections[s.id] = el ? el.value : '';
+  });
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    const ind = document.getElementById('save-indicator');
+    ind.classList.add('visible');
+    setTimeout(() => ind.classList.remove('visible'), 2200);
+  } catch (e) { /* storage full */ }
+}
+
+function loadData() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    const data = JSON.parse(raw);
+    const titleEl = document.getElementById('canvas-title');
+    if (data.title && titleEl) titleEl.value = data.title;
+    if (data.sections) {
+      SECTIONS.forEach(s => {
+        const el = document.getElementById('ta-' + s.id);
+        if (el && data.sections[s.id]) {
+          el.value = data.sections[s.id];
+          updateDot(s.id);
+          updateWordCount(s.id);
+        }
+      });
+    }
+    updateHeaderScore();
+  } catch (e) { /* ignore */ }
+}
+
+// =============================================================================
+// EXPORT
+// =============================================================================
+function exportJSON() {
+  const data = {
+    title: document.getElementById('canvas-title').value || 'Business Model Canvas',
+    exportedAt: new Date().toLocaleString('de-DE'),
+    score: overallScore() + '%',
+    sections: {}
+  };
+  SECTIONS.forEach(s => {
+    const el = document.getElementById('ta-' + s.id);
+    data.sections[s.title] = el ? el.value : '';
+  });
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = (data.title.replace(/[^a-zA-Z0-9äöüÄÖÜ\s-]/g, '').trim().replace(/\s+/g, '-') || 'bmc') + '.json';
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('💾 Canvas exportiert');
+}
+
+// =============================================================================
+// RESET
+// =============================================================================
+function confirmReset() {
+  if (!confirm('Wirklich zurücksetzen?\nAlle Inhalte werden unwiderruflich gelöscht.')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  SECTIONS.forEach(s => {
+    const el = document.getElementById('ta-' + s.id);
+    if (el) el.value = '';
+    updateDot(s.id);
+    updateWordCount(s.id);
+  });
+  const titleEl = document.getElementById('canvas-title');
+  if (titleEl) titleEl.value = '';
+  completionShown = false;
+  updateHeaderScore();
+  if (evalOpen) renderEval();
+  showToast('↺ Canvas zurückgesetzt');
+}
+
+// =============================================================================
+// TOAST
+// =============================================================================
+let toastTimer = null;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// =============================================================================
+// KEYBOARD SHORTCUTS
+// =============================================================================
+document.addEventListener('keydown', e => {
+  // Esc closes modal
+  if (e.key === 'Escape') {
+    document.getElementById('modal-overlay').classList.remove('open');
+  }
+  // Ctrl/Cmd + S saves
+  if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+    e.preventDefault();
+    saveData();
+    showToast('✓ Gespeichert');
+  }
+  // Ctrl/Cmd + B toggles eval
+  if ((e.ctrlKey || e.metaKey) && e.key === 'b') {
+    e.preventDefault();
+    toggleEval();
+  }
+});
+
+// Close modal when clicking overlay
+document.getElementById('modal-overlay').addEventListener('click', e => {
+  if (e.target === document.getElementById('modal-overlay')) closeModal();
+});
+
+// Auto-save title changes
+document.getElementById('canvas-title').addEventListener('input', scheduleAutoSave);
+
+// =============================================================================
+// INIT
+// =============================================================================
+function init() {
+  renderGrid();
+  loadData();
+  updateHeaderScore();
+  // open eval panel by default if there's existing data
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if (raw) {
+    const d = JSON.parse(raw);
+    const hasContent = d.sections && Object.values(d.sections).some(v => v.trim().length > 0);
+    if (hasContent) {
+      // small delay so layout is painted first
+      setTimeout(() => {
+        evalOpen = false;
+        // don't auto-open, let user decide
+      }, 100);
+    }
+  }
+}
+
+init();
+</script>
+</body>
+</html>
