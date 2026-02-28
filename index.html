@@ -445,6 +445,44 @@
     @keyframes bounce-in { 0% { opacity:0; transform:translateX(-50%) scale(0.9); } 60% { transform:translateX(-50%) scale(1.03); } 100% { opacity:1; transform:translateX(-50%) scale(1); } }
     .completion-banner.show { display: block; }
 
+    /* ===== DERIVED SUMMARY (Kostenstruktur / Einnahmequellen) ===== */
+    .derived-summary {
+      background: var(--gray-50); border: 1px solid var(--gray-200);
+      border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; font-size: 11px;
+    }
+    .derived-summary-header {
+      display: flex; align-items: center; gap: 5px; color: var(--gray-500);
+      font-size: 10px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.4px; margin-bottom: 6px;
+    }
+    .derived-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 3px 0; color: var(--gray-600); border-bottom: 1px solid var(--gray-100);
+      gap: 6px;
+    }
+    .derived-row:last-child { border-bottom: none; }
+    .derived-row-label { display: flex; align-items: center; gap: 4px; flex: 1; min-width: 0;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .derived-row-amt { font-weight: 600; color: var(--gray-800); white-space: nowrap; }
+    .derived-total-row {
+      display: flex; justify-content: space-between; margin-top: 5px;
+      padding-top: 5px; border-top: 1px solid var(--gray-300);
+      font-weight: 700; color: var(--gray-900); font-size: 11px;
+    }
+    .derived-empty { color: var(--gray-400); font-style: italic; text-align: center; padding: 3px 0; }
+    .derived-estimate-note {
+      font-size: 10px; color: var(--amber); margin-top: 4px;
+      display: flex; align-items: center; gap: 3px;
+    }
+    .manual-divider {
+      font-size: 10px; color: var(--gray-400); font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.4px;
+      margin: 8px 0 4px; display: flex; align-items: center; gap: 6px;
+    }
+    .manual-divider::after {
+      content: ''; flex: 1; height: 1px; background: var(--gray-200);
+    }
+
     /* ===== PRINT ===== */
     @media print {
       :root { --header-height: 0px; }
@@ -669,21 +707,25 @@ const SECTIONS = [
   {
     id: 'cost', cssClass: 's-cost',
     title: 'Kostenstruktur', subtitle: 'Cost Structure', icon: '💸',
-    entryPlaceholder: 'Kostenposition benennen…',
+    isDerived: 'cost',
+    addBtnLabel: '+ Weitere Kosten erfassen',
+    entryPlaceholder: 'Zusätzliche Kostenposition…',
     entryFields: [
       { key: 'betrag', label: 'Betrag/Mt', unit: 'CHF', type: 'number', min: 0, financial: 'cost' },
       { key: 'typ',    label: 'Typ',       unit: '',    type: 'select', options: ['Fix','Variabel','Einmalig'] },
       { key: 'anteil', label: 'Anteil',    unit: '%',   type: 'number', min: 0, max: 100 }
     ],
     guide: {
-      description: 'Alle Kosten, die bei der Ausführung Ihres Geschäftsmodells anfallen.',
-      questions: ['Welche wesentlichen Kosten entstehen?','Welche Ressourcen und Aktivitäten sind am teuersten?','Welche Kosten sind fix, welche variabel?'],
-      tip: 'Fixkosten (Miete, Gehälter) vs. Variablekosten (Materialkosten, Provisionen).'
+      description: 'Die Kostenstruktur wird automatisch aus den anderen Canvas-Feldern abgeleitet. Schlüsselpartner, -aktivitäten, -ressourcen, Kundenbeziehungen und Kanäle liefern ihre Kosten direkt hierhin.',
+      questions: ['Welche zusätzlichen Gemeinkosten entstehen (Miete, Lizenzen)?','Welche Kosten sind fix vs. variabel?','Wo können Kosten gesenkt oder optimiert werden?'],
+      tip: 'Tipp: Kosten aus den anderen Feldern fliessen automatisch ein – hier nur Kosten erfassen, die noch nirgends auftauchen.'
     }
   },
   {
     id: 'rev', cssClass: 's-rev',
     title: 'Einnahmequellen', subtitle: 'Revenue Streams', icon: '💰',
+    isDerived: 'revenue',
+    addBtnLabel: '+ Bestätigte Einnahme erfassen',
     entryPlaceholder: 'Einnahmequelle beschreiben…',
     entryFields: [
       { key: 'umsatz',       label: 'Umsatz/Mt',   unit: 'CHF', type: 'number', min: 0, financial: 'revenue' },
@@ -691,9 +733,9 @@ const SECTIONS = [
       { key: 'wiederkehrend',label: 'Wiederkehrend',unit: '%',  type: 'number', min: 0, max: 100 }
     ],
     guide: {
-      description: 'Der Cashflow, den Ihr Unternehmen aus jedem Kundensegment generiert.',
-      questions: ['Wofür zahlen Kunden?','Wie bezahlen sie aktuell?','Wie viel trägt jede Quelle zum Gesamtumsatz bei?','Transaktional oder wiederkehrend?'],
-      tip: 'Erlöstypen: Transaktionserlös (Kauf), Wiederkehrend (Abo, Leasing, Lizenz).'
+      description: 'Die Einnahmequellen werden aus Kundensegmenten (Marktgrösse × Marktanteil) abgeschätzt. Bestätigte Einnahmen bitte zusätzlich als Einträge erfassen.',
+      questions: ['Wofür zahlen Kunden konkret?','Welche Preismodelle passen (Einmalig, Abo, Lizenz)?','Wie hoch ist der Anteil wiederkehrender Einnahmen?'],
+      tip: 'Schätzung oben = Potenzial aus dem Markt. Einträge unten = tatsächlich erwartete Einnahmen.'
     }
   }
 ];
@@ -782,6 +824,9 @@ function onEntryChange(sid) {
   if (evalOpen) renderEval();
   if (bcOpen) renderBusinessCase();
   checkCompletion();
+  // Re-render derived sections when their sources change
+  if (['kp','ka','kr','cr','ch'].includes(sid)) renderEntries('cost');
+  if (sid === 'cs') renderEntries('rev');
 }
 
 // =============================================================================
@@ -888,7 +933,14 @@ function renderEntries(sid) {
   const s = SECTIONS.find(x => x.id === sid);
   const sEntries = getEntries(sid);
 
-  container.innerHTML = sEntries.map(e => `
+  // Prepend derived summary for Kostenstruktur and Einnahmequellen
+  let derivedHtml = '';
+  if (s.isDerived === 'cost')    derivedHtml = renderDerivedCostSummary();
+  if (s.isDerived === 'revenue') derivedHtml = renderDerivedRevSummary();
+
+  const addLabel = s.addBtnLabel || '+ Eintrag hinzufügen';
+
+  container.innerHTML = derivedHtml + sEntries.map(e => `
     <div class="entry-card ${e.expanded ? 'expanded' : ''}" id="ecard-${e.id}">
       <div class="entry-header" onclick="toggleEntryExpand('${sid}','${e.id}')">
         <span class="entry-toggle">▶</span>
@@ -931,7 +983,7 @@ function renderEntries(sid) {
         </div>
       </div>
     </div>
-  `).join('') + `<button class="add-entry-btn" onclick="addEntry('${sid}')">+ Eintrag hinzufügen</button>`;
+  `).join('') + `<button class="add-entry-btn" onclick="addEntry('${sid}')">${addLabel}</button>`;
 }
 
 // =============================================================================
@@ -1147,7 +1199,73 @@ function getFinancials() {
   const totalRevenue = Object.values(revBreakdown).reduce((a,b)=>a+b,0);
   const monthlyProfit = totalRevenue - totalCosts;
   const roi = totalCosts > 0 ? (monthlyProfit / totalCosts * 100) : null;
-  return { costBreakdown, revBreakdown, totalCosts, totalRevenue, monthlyProfit, annualProfit: monthlyProfit*12, roi };
+  // Revenue potential from customer segments (estimate, not confirmed)
+  const revPotential = getDerivedRevItems().reduce((s,i) => s + i.amount, 0);
+  return { costBreakdown, revBreakdown, totalCosts, totalRevenue, monthlyProfit, annualProfit: monthlyProfit*12, roi, revPotential };
+}
+
+// Returns cost subtotals from all source sections (kp, ka, kr, cr, ch)
+function getDerivedCostItems() {
+  const sourceSids = ['kp','ka','kr','cr','ch'];
+  const items = [];
+  SECTIONS.filter(s => sourceSids.includes(s.id)).forEach(s => {
+    const cf = (s.entryFields||[]).find(f => f.financial === 'cost');
+    if (!cf) return;
+    const amount = metricSum(s.id, cf.key);
+    if (amount > 0) items.push({ id: s.id, icon: s.icon, title: s.title, amount });
+  });
+  return items;
+}
+
+// Returns estimated revenue per Kundensegment: marktgroesse × marktanteil/100
+function getDerivedRevItems() {
+  const items = [];
+  getEntries('cs').forEach(e => {
+    const markt  = parseFloat(e.metrics.marktgroesse) || 0;
+    const anteil = parseFloat(e.metrics.marktanteil)  || 0;
+    const amount = markt * (anteil / 100);
+    if (amount > 0) items.push({ title: e.text || 'Segment', amount, detail: `CHF ${fmt(markt)} × ${Math.round(anteil)}%` });
+  });
+  return items;
+}
+
+function renderDerivedCostSummary() {
+  const items = getDerivedCostItems();
+  const total = items.reduce((s,i) => s + i.amount, 0);
+  const rows = items.length === 0
+    ? `<div class="derived-empty">Noch keine Kosten in Schlüsselpartner, -aktivitäten oder -ressourcen erfasst</div>`
+    : items.map(i => `
+        <div class="derived-row">
+          <div class="derived-row-label">${i.icon} ${i.title}</div>
+          <div class="derived-row-amt">CHF ${fmt(i.amount)}/Mt</div>
+        </div>`).join('')
+      + `<div class="derived-total-row"><span>Gesamt aus Canvas</span><span>CHF ${fmt(total)}/Mt</span></div>`;
+  return `
+    <div class="derived-summary">
+      <div class="derived-summary-header">📊 Aus Canvas übernommen</div>
+      ${rows}
+    </div>
+    <div class="manual-divider">Weitere Positionen</div>`;
+}
+
+function renderDerivedRevSummary() {
+  const items = getDerivedRevItems();
+  const total = items.reduce((s,i) => s + i.amount, 0);
+  const rows = items.length === 0
+    ? `<div class="derived-empty">Marktgrösse &amp; Marktanteil in Kundensegmente eintragen für Schätzung</div>`
+    : items.map(i => `
+        <div class="derived-row">
+          <div class="derived-row-label" title="${escapeAttr(i.detail)}">👥 ${escapeHtml(i.title)}</div>
+          <div class="derived-row-amt">~CHF ${fmt(i.amount)}/Mt</div>
+        </div>`).join('')
+      + `<div class="derived-total-row"><span>Schätzung gesamt</span><span>~CHF ${fmt(total)}/Mt</span></div>
+         <div class="derived-estimate-note">⚠️ Potenzial-Schätzung — bestätigte Zahlen unten eintragen</div>`;
+  return `
+    <div class="derived-summary">
+      <div class="derived-summary-header">📊 Aus Kundensegmenten abgeleitet</div>
+      ${rows}
+    </div>
+    <div class="manual-divider">Bestätigte Einnahmen</div>`;
 }
 
 function calcSuccessScore() {
@@ -1283,17 +1401,20 @@ function renderBusinessCase() {
     <!-- Financial Model -->
     <div class="bc-section">
       <div class="bc-section-title">💶 Finanzmodell (monatlich in CHF)</div>
-      ${fin.totalCosts === 0 && fin.totalRevenue === 0
-        ? `<div class="bc-empty-fin">⚠️ Noch keine CHF-Werte erfasst.<br><span style="font-size:12px;">Tragen Sie bei Kosten- und Einnahmefeldern CHF-Beträge ein, um ROI und Break-even zu berechnen.</span></div>`
+      ${fin.totalCosts === 0 && fin.totalRevenue === 0 && fin.revPotential === 0
+        ? `<div class="bc-empty-fin">⚠️ Noch keine CHF-Werte erfasst.<br><span style="font-size:12px;">Tragen Sie Kosten in Schlüsselpartner/-aktivitäten/-ressourcen ein und Marktdaten in Kundensegmente, um ROI und Break-even zu berechnen.</span></div>`
         : `<div class="bc-fin-grid">
             <div class="bc-fin-col rev">
               <h4>💚 Einnahmen / Monat</h4>
-              ${Object.entries(fin.revBreakdown).map(([k,v]) => `<div class="bc-fin-row"><span class="flabel">${k}</span><span class="fval">CHF ${fmt(v)}</span></div>`).join('') || '<div style="font-size:11px;color:var(--gray-400);padding:4px;">Keine erfasst</div>'}
-              <div class="bc-fin-total"><span>Gesamt Einnahmen</span><span>CHF ${fmt(fin.totalRevenue)}</span></div>
+              ${Object.entries(fin.revBreakdown).map(([k,v]) => `<div class="bc-fin-row"><span class="flabel">${k}</span><span class="fval">CHF ${fmt(v)}</span></div>`).join('')}
+              ${fin.totalRevenue === 0 && fin.revPotential > 0
+                ? `<div class="bc-fin-row" style="opacity:0.65;font-style:italic;"><span class="flabel">~ Marktpotenzial (Schätzung)</span><span class="fval" style="color:var(--amber);">CHF ${fmt(fin.revPotential)}</span></div>`
+                : fin.totalRevenue === 0 ? '<div style="font-size:11px;color:var(--gray-400);padding:4px;">Noch keine bestätigten Einnahmen — Marktgrösse & Marktanteil in Kundensegmente eintragen</div>' : ''}
+              <div class="bc-fin-total"><span>Gesamt Einnahmen</span><span>CHF ${fmt(fin.totalRevenue)}${fin.revPotential>0&&fin.totalRevenue===0?` <span style="font-size:10px;color:var(--amber);">(~${fmt(fin.revPotential)} Potenzial)</span>`:''}</span></div>
             </div>
             <div class="bc-fin-col cost">
               <h4>🔴 Kosten / Monat</h4>
-              ${Object.entries(fin.costBreakdown).map(([k,v]) => `<div class="bc-fin-row"><span class="flabel">${k}</span><span class="fval">CHF ${fmt(v)}</span></div>`).join('') || '<div style="font-size:11px;color:var(--gray-400);padding:4px;">Keine erfasst</div>'}
+              ${Object.entries(fin.costBreakdown).map(([k,v]) => `<div class="bc-fin-row"><span class="flabel">${k}</span><span class="fval">CHF ${fmt(v)}</span></div>`).join('') || '<div style="font-size:11px;color:var(--gray-400);padding:4px;">Noch keine Kosten erfasst — Kosten/Mt in Schlüsselpartner, -aktivitäten oder -ressourcen eintragen</div>'}
               <div class="bc-fin-total"><span>Gesamt Kosten</span><span>CHF ${fmt(fin.totalCosts)}</span></div>
             </div>
            </div>
