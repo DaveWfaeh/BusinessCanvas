@@ -30,7 +30,7 @@
       --gray-700: #374151;
       --gray-800: #1F2937;
       --gray-900: #111827;
-      --header-height: 58px;
+      --header-height: 96px;
     }
 
     html, body { height: 100%; overflow: hidden; }
@@ -754,6 +754,72 @@
     }
     .completion-banner.show { display: block; }
 
+    /* ===== METRICS ROW ===== */
+    .metrics-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      padding: 5px 10px 4px;
+      border-top: 1px solid var(--gray-100);
+      background: var(--gray-50);
+    }
+    .metric-item {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: white;
+      border: 1px solid var(--gray-200);
+      border-radius: 6px;
+      padding: 3px 8px;
+      flex: 1;
+      min-width: 120px;
+      transition: border-color 0.15s;
+    }
+    .metric-item:focus-within {
+      border-color: var(--blue);
+    }
+    .metric-label {
+      font-size: 10px;
+      color: var(--gray-500);
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: help;
+    }
+    .metric-input {
+      width: 42px;
+      border: none;
+      background: transparent;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--gray-800);
+      text-align: right;
+      outline: none;
+      padding: 0;
+      margin-left: auto;
+    }
+    .metric-input::placeholder { color: var(--gray-300); font-weight: 400; }
+    .metric-input::-webkit-outer-spin-button,
+    .metric-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    .metric-unit {
+      font-size: 10px;
+      color: var(--gray-400);
+      flex-shrink: 0;
+    }
+    .eval-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 4px;
+    }
+    .eval-metric-chip {
+      font-size: 10px;
+      background: var(--blue-light);
+      color: var(--blue-dark);
+      border-radius: 4px;
+      padding: 2px 6px;
+    }
+    .eval-metric-chip strong { font-weight: 600; }
+
     /* ===== PRINT STYLES ===== */
     @media print {
       :root { --header-height: 0px; }
@@ -779,7 +845,14 @@
   <!-- ===== HEADER ===== -->
   <header class="header">
     <div class="logo">
-      <div class="logo-icon">🗂️</div>
+      <a href="https://www.faeh-consulting.ch" target="_blank" rel="noopener noreferrer" title="Fäh Consulting">
+        <img src="https://faeh-consulting.ch/uploads/1/3/1/1/131126978/logo300x235-neu.png"
+             alt="Fäh Consulting"
+             style="height:80px;width:auto;display:block;"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <span style="display:none;align-items:center;font-weight:700;font-size:0.9rem;color:#1a1c2a;">Fäh Consulting</span>
+      </a>
+      <div class="header-divider" style="margin-left:4px;"></div>
       <div class="logo-text">
         <h1>Business Model Canvas</h1>
         <span>Strategie-Assistent</span>
@@ -869,6 +942,10 @@ const SECTIONS = [
     id: 'kp', cssClass: 's-kp',
     title: 'Schlüsselpartner', subtitle: 'Key Partners', icon: '🤝',
     placeholder: 'Wer sind Ihre wichtigsten Partner?\nWelche Lieferanten sind unverzichtbar?',
+    metrics: [
+      { key: 'importance', label: 'Strat. Wichtigkeit', unit: '%', min: 0, max: 100, tip: 'Wie wichtig ist dieser Partner strategisch? (0 = unwichtig, 100 = unverzichtbar)' },
+      { key: 'dependency',  label: 'Abhängigkeit',      unit: '%', min: 0, max: 100, tip: 'Wie hoch ist die Abhängigkeit von diesem Partner? (100 = kein Ersatz möglich)' }
+    ],
     guide: {
       description: 'Das Netzwerk aus Lieferanten und Partnern, die Ihr Geschäftsmodell zum Laufen bringen. Partnerschaften helfen, Risiken zu reduzieren und Ressourcen zu optimieren.',
       questions: [
@@ -886,6 +963,10 @@ const SECTIONS = [
     id: 'ka', cssClass: 's-ka',
     title: 'Schlüsselaktivitäten', subtitle: 'Key Activities', icon: '⚙️',
     placeholder: 'Welche Aktivitäten sind für Ihr Wertangebot unerlässlich?',
+    metrics: [
+      { key: 'timeShare',  label: 'Zeitanteil',           unit: '%', min: 0, max: 100, tip: 'Wie viel % der Gesamtarbeitszeit entfällt auf diese Aktivitäten?' },
+      { key: 'automation', label: 'Automatisierungsgrad', unit: '%', min: 0, max: 100, tip: 'Welcher Anteil dieser Aktivitäten ist bereits automatisiert?' }
+    ],
     guide: {
       description: 'Die wichtigsten Dinge, die Ihr Unternehmen tun muss, damit das Geschäftsmodell funktioniert und Wert geliefert wird.',
       questions: [
@@ -902,6 +983,10 @@ const SECTIONS = [
     id: 'kr', cssClass: 's-kr',
     title: 'Schlüsselressourcen', subtitle: 'Key Resources', icon: '🏗️',
     placeholder: 'Welche Ressourcen benötigen Sie, um Ihren Wert zu liefern?',
+    metrics: [
+      { key: 'workload',  label: 'Arbeitsgrad Personen', unit: '%', min: 0, max: 100, tip: 'Durchschnittlicher Arbeitsgrad der eingesetzten Personen (z.B. 80% = Teilzeit).' },
+      { key: 'capacity',  label: 'Kapazitätsauslastung', unit: '%', min: 0, max: 100, tip: 'Wie ausgelastet sind Ihre physischen/technischen Ressourcen?' }
+    ],
     guide: {
       description: 'Die wichtigsten Vermögenswerte, die erforderlich sind, damit Ihr Geschäftsmodell funktioniert.',
       questions: [
@@ -919,6 +1004,10 @@ const SECTIONS = [
     id: 'vp', cssClass: 's-vp',
     title: 'Wertangebote', subtitle: 'Value Propositions', icon: '💎',
     placeholder: 'Welchen einzigartigen Wert schaffen Sie für Ihre Kunden?\nWelches Problem lösen Sie?',
+    metrics: [
+      { key: 'differentiation', label: 'Differenzierung',  unit: '%', min: 0, max: 100, tip: 'Wie stark unterscheiden Sie sich vom Wettbewerb? (0 = austauschbar, 100 = einzigartig)' },
+      { key: 'customerValue',   label: 'Kundenwert-Score', unit: '/10', min: 0, max: 10, step: 0.5, tip: 'Wie hoch schätzen Kunden den Wert Ihres Angebots? (0 = kein Wert, 10 = sehr hoher Wert)' }
+    ],
     guide: {
       description: 'Das Bündel aus Produkten und Dienstleistungen, das für Ihr Kundensegment Wert schafft. Das Herzstück Ihres Geschäftsmodells.',
       questions: [
@@ -937,6 +1026,10 @@ const SECTIONS = [
     id: 'cr', cssClass: 's-cr',
     title: 'Kundenbeziehungen', subtitle: 'Customer Relationships', icon: '❤️',
     placeholder: 'Welche Art von Beziehung erwarten Ihre Kunden?',
+    metrics: [
+      { key: 'retention', label: 'Kundenbindungsrate', unit: '%', min: 0, max: 100, tip: 'Wie viel % der Kunden bleiben pro Jahr (Retention Rate)?' },
+      { key: 'nps',       label: 'NPS',               unit: 'Pkt', min: -100, max: 100, tip: 'Net Promoter Score: -100 (sehr unzufrieden) bis +100 (sehr zufrieden).' }
+    ],
     guide: {
       description: 'Die Arten von Beziehungen, die Ihr Unternehmen mit jedem Kundensegment aufbaut und pflegt.',
       questions: [
@@ -954,6 +1047,10 @@ const SECTIONS = [
     id: 'ch', cssClass: 's-ch',
     title: 'Kanäle', subtitle: 'Channels', icon: '📡',
     placeholder: 'Wie erreichen Sie Ihre Kunden?\nWelche Vertriebskanäle nutzen Sie?',
+    metrics: [
+      { key: 'efficiency', label: 'Kanal-Effizienz', unit: '%', min: 0, max: 100, tip: 'Wie effizient konvertieren Ihre Kanäle Interessenten zu Kunden?' },
+      { key: 'reach',      label: 'Reichweite',      unit: '%', min: 0, max: 100, tip: 'Wie viel % Ihrer Zielgruppe erreichen Sie über Ihre Kanäle?' }
+    ],
     guide: {
       description: 'Wie Ihr Unternehmen mit den Kundensegmenten kommuniziert und das Wertangebot liefert.',
       questions: [
@@ -971,6 +1068,10 @@ const SECTIONS = [
     id: 'cs', cssClass: 's-cs',
     title: 'Kundensegmente', subtitle: 'Customer Segments', icon: '👥',
     placeholder: 'Für wen schaffen Sie Wert?\nWer sind Ihre wichtigsten Kunden?',
+    metrics: [
+      { key: 'marketShare',    label: 'Marktanteil',   unit: '%', min: 0, max: 100, tip: 'Welchen Marktanteil haben Sie in Ihrem Zielsegment?' },
+      { key: 'attractiveness', label: 'Attraktivität', unit: '%', min: 0, max: 100, tip: 'Wie attraktiv ist das Segment (Grösse, Wachstum, Zahlungsbereitschaft)?' }
+    ],
     guide: {
       description: 'Die verschiedenen Gruppen von Personen oder Organisationen, die Sie ansprechen und bedienen möchten.',
       questions: [
@@ -989,6 +1090,10 @@ const SECTIONS = [
     id: 'cost', cssClass: 's-cost',
     title: 'Kostenstruktur', subtitle: 'Cost Structure', icon: '💸',
     placeholder: 'Welche Kosten entstehen bei Ihrem Geschäftsmodell? Welche Ressourcen und Aktivitäten sind am teuersten?',
+    metrics: [
+      { key: 'fixedShare', label: 'Fixkosten-Anteil', unit: '%', min: 0, max: 100, tip: 'Wie viel % der Gesamtkosten sind Fixkosten (Miete, Gehälter etc.)?' },
+      { key: 'margin',     label: 'Bruttomarge',      unit: '%', min: -100, max: 100, tip: 'Bruttomarge = (Umsatz − variable Kosten) / Umsatz × 100.' }
+    ],
     guide: {
       description: 'Alle Kosten, die bei der Ausführung Ihres Geschäftsmodells anfallen — von der Ressourcenbereitstellung bis zum Kundendienst.',
       questions: [
@@ -1006,6 +1111,10 @@ const SECTIONS = [
     id: 'rev', cssClass: 's-rev',
     title: 'Einnahmequellen', subtitle: 'Revenue Streams', icon: '💰',
     placeholder: 'Für welchen Wert zahlen Ihre Kunden? Wie generieren Sie Einnahmen?',
+    metrics: [
+      { key: 'recurring', label: 'Anteil wiederkehrend', unit: '%', min: 0, max: 100, tip: 'Wie viel % des Umsatzes sind wiederkehrend (Abos, Retainer)?' },
+      { key: 'growth',    label: 'Wachstumsrate',        unit: '%', min: -100, max: 200, tip: 'Jährliche Wachstumsrate der Einnahmen (positiv = Wachstum).' }
+    ],
     guide: {
       description: 'Der Cashflow, den Ihr Unternehmen aus jedem Kundensegment generiert. Jede Einnahmequelle kann unterschiedliche Preismechanismen haben.',
       questions: [
@@ -1035,17 +1144,35 @@ function wordCount(text) {
   return text.trim().split(/\s+/).filter(w => w.length > 0).length;
 }
 
+function metricsFilled(id) {
+  const s = SECTIONS.find(x => x.id === id);
+  if (!s || !s.metrics) return { filled: 0, total: 0 };
+  const total = s.metrics.length;
+  const filled = s.metrics.filter(m => {
+    const el = document.getElementById(`mx-${id}-${m.key}`);
+    return el && el.value !== '';
+  }).length;
+  return { filled, total };
+}
+
 function scoreSection(id) {
   const el = document.getElementById('ta-' + id);
   if (!el) return 0;
   const content = el.value.trim();
-  if (!content) return 0;
-  const words = wordCount(content);
-  if (words < 3)  return 15;
-  if (words < 10) return 35;
-  if (words < 25) return 55;
-  if (words < 50) return 75;
-  return 95;
+  // Text score (0–90)
+  let textScore = 0;
+  if (content) {
+    const words = wordCount(content);
+    if (words < 3)  textScore = 14;
+    else if (words < 10) textScore = 33;
+    else if (words < 25) textScore = 52;
+    else if (words < 50) textScore = 72;
+    else textScore = 90;
+  }
+  // Metric bonus: up to 10 points for filling all metrics
+  const { filled, total } = metricsFilled(id);
+  const metricBonus = total > 0 ? Math.round((filled / total) * 10) : 0;
+  return Math.min(100, textScore + metricBonus);
 }
 
 function scoreColor(score) {
@@ -1110,6 +1237,22 @@ function renderGrid() {
           oninput="onInput('${s.id}')"
         ></textarea>
       </div>
+      ${s.metrics && s.metrics.length ? `
+      <div class="metrics-row">
+        ${s.metrics.map(m => `
+          <div class="metric-item">
+            <span class="metric-label" title="${m.tip || ''}">${m.label}</span>
+            <input type="number" class="metric-input"
+              id="mx-${s.id}-${m.key}"
+              min="${m.min}" max="${m.max}"
+              step="${m.step || 1}"
+              placeholder="–"
+              oninput="onMetricInput('${s.id}')">
+            <span class="metric-unit">${m.unit}</span>
+          </div>
+        `).join('')}
+      </div>
+      ` : ''}
       <div class="section-footer">
         <span class="word-count" id="wc-${s.id}">0 Wörter</span>
       </div>
@@ -1124,6 +1267,14 @@ function renderGrid() {
 function onInput(id) {
   updateDot(id);
   updateWordCount(id);
+  updateHeaderScore();
+  scheduleAutoSave();
+  if (evalOpen) renderEval();
+  checkCompletion();
+}
+
+function onMetricInput(id) {
+  updateDot(id);
   updateHeaderScore();
   scheduleAutoSave();
   if (evalOpen) renderEval();
@@ -1230,6 +1381,13 @@ function renderEval() {
             <div class="eval-item-bar">
               <div class="eval-item-bar-fill" style="width: ${sc}%; background: ${c};"></div>
             </div>
+            ${s.metrics ? (() => {
+              const chips = s.metrics.map(m => {
+                const mel = document.getElementById(`mx-${s.id}-${m.key}`);
+                return mel && mel.value !== '' ? `<span class="eval-metric-chip">${m.label}: <strong>${mel.value}${m.unit}</strong></span>` : '';
+              }).filter(Boolean).join('');
+              return chips ? `<div class="eval-metrics">${chips}</div>` : '';
+            })() : ''}
           </div>
           <span class="eval-item-pct" style="color: ${c};">${sc}%</span>
         </div>
@@ -1403,14 +1561,22 @@ function scheduleAutoSave() {
 
 function saveData() {
   const data = {
-    v: 2,
+    v: 3,
     title: document.getElementById('canvas-title').value,
     savedAt: new Date().toISOString(),
-    sections: {}
+    sections: {},
+    metrics: {}
   };
   SECTIONS.forEach(s => {
     const el = document.getElementById('ta-' + s.id);
     data.sections[s.id] = el ? el.value : '';
+    if (s.metrics) {
+      data.metrics[s.id] = {};
+      s.metrics.forEach(m => {
+        const mel = document.getElementById(`mx-${s.id}-${m.key}`);
+        data.metrics[s.id][m.key] = mel ? mel.value : '';
+      });
+    }
   });
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
@@ -1435,6 +1601,14 @@ function loadData() {
           updateDot(s.id);
           updateWordCount(s.id);
         }
+        if (data.metrics && data.metrics[s.id] && s.metrics) {
+          s.metrics.forEach(m => {
+            const mel = document.getElementById(`mx-${s.id}-${m.key}`);
+            if (mel && data.metrics[s.id][m.key] !== '') {
+              mel.value = data.metrics[s.id][m.key];
+            }
+          });
+        }
       });
     }
     updateHeaderScore();
@@ -1453,7 +1627,14 @@ function exportJSON() {
   };
   SECTIONS.forEach(s => {
     const el = document.getElementById('ta-' + s.id);
-    data.sections[s.title] = el ? el.value : '';
+    const entry = { text: el ? el.value : '' };
+    if (s.metrics) {
+      s.metrics.forEach(m => {
+        const mel = document.getElementById(`mx-${s.id}-${m.key}`);
+        if (mel && mel.value !== '') entry[`${m.label} (${m.unit})`] = mel.value;
+      });
+    }
+    data.sections[s.title] = entry;
   });
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
@@ -1474,6 +1655,12 @@ function confirmReset() {
   SECTIONS.forEach(s => {
     const el = document.getElementById('ta-' + s.id);
     if (el) el.value = '';
+    if (s.metrics) {
+      s.metrics.forEach(m => {
+        const mel = document.getElementById(`mx-${s.id}-${m.key}`);
+        if (mel) mel.value = '';
+      });
+    }
     updateDot(s.id);
     updateWordCount(s.id);
   });
