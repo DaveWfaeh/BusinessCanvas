@@ -59,173 +59,66 @@
       box-shadow: 0 1px 4px rgba(0,0,0,0.06);
     }
 
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      flex-shrink: 0;
-    }
+    .logo { display: flex; align-items: center; gap: 9px; flex-shrink: 0; }
+    .logo-text h1 { font-size: 15px; font-weight: 700; color: var(--gray-900); line-height: 1.1; }
+    .logo-text span { font-size: 10px; color: var(--gray-400); font-weight: 400; }
 
-    .logo-icon {
-      width: 34px;
-      height: 34px;
-      background: linear-gradient(135deg, var(--blue-dark), var(--purple));
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      flex-shrink: 0;
-    }
+    .header-divider { width: 1px; height: 28px; background: var(--gray-200); flex-shrink: 0; }
 
-    .logo-text h1 {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--gray-900);
-      line-height: 1.1;
-    }
-    .logo-text span {
-      font-size: 10px;
-      color: var(--gray-400);
-      font-weight: 400;
-    }
-
-    .header-divider {
-      width: 1px;
-      height: 28px;
-      background: var(--gray-200);
-      flex-shrink: 0;
-    }
-
-    .project-input-wrapper {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex: 0 0 260px;
-    }
-
-    .project-input-wrapper label {
-      font-size: 11px;
-      color: var(--gray-400);
-      white-space: nowrap;
-    }
+    .project-input-wrapper { display: flex; align-items: center; gap: 8px; flex: 0 0 260px; }
+    .project-input-wrapper label { font-size: 11px; color: var(--gray-400); white-space: nowrap; }
 
     #canvas-title {
-      flex: 1;
-      padding: 5px 10px;
-      border: 1px solid var(--gray-200);
-      border-radius: 6px;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--gray-800);
-      outline: none;
-      background: var(--gray-50);
-      transition: border-color 0.2s, background 0.2s;
+      flex: 1; padding: 5px 10px; border: 1px solid var(--gray-200); border-radius: 6px;
+      font-size: 13px; font-weight: 500; color: var(--gray-800); outline: none;
+      background: var(--gray-50); transition: border-color 0.2s, background 0.2s;
     }
-    #canvas-title:focus {
-      border-color: var(--blue);
-      background: white;
-    }
+    #canvas-title:focus { border-color: var(--blue); background: white; }
 
     .save-indicator {
-      font-size: 10px;
-      color: var(--green);
-      display: flex;
-      align-items: center;
-      gap: 3px;
-      opacity: 0;
-      transition: opacity 0.4s;
-      white-space: nowrap;
+      font-size: 10px; color: var(--green); display: flex; align-items: center;
+      gap: 3px; opacity: 0; transition: opacity 0.4s; white-space: nowrap;
     }
     .save-indicator.visible { opacity: 1; }
 
-    /* Overall score in header */
     .header-score {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 5px 12px;
-      background: var(--gray-50);
-      border: 1px solid var(--gray-200);
-      border-radius: 8px;
+      display: flex; align-items: center; gap: 8px; padding: 5px 12px;
+      background: var(--gray-50); border: 1px solid var(--gray-200); border-radius: 8px;
     }
     .header-score-label { font-size: 10px; color: var(--gray-500); }
-    .header-score-value {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--gray-900);
-      line-height: 1;
-    }
-    .header-score-bar {
-      width: 60px;
-      height: 5px;
-      background: var(--gray-200);
-      border-radius: 3px;
-      overflow: hidden;
-    }
-    .header-score-bar-fill {
-      height: 100%;
-      border-radius: 3px;
-      background: var(--green);
-      transition: width 0.5s ease;
-    }
+    .header-score-value { font-size: 15px; font-weight: 800; color: var(--gray-900); line-height: 1; }
+    .header-score-bar { width: 60px; height: 5px; background: var(--gray-200); border-radius: 3px; overflow: hidden; }
+    .header-score-bar-fill { height: 100%; border-radius: 3px; background: var(--green); transition: width 0.5s ease; }
 
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-left: auto;
-    }
+    .header-actions { display: flex; align-items: center; gap: 6px; margin-left: auto; }
 
     .btn {
-      padding: 6px 12px;
-      border-radius: 6px;
-      border: 1px solid var(--gray-200);
-      background: white;
-      color: var(--gray-700);
-      font-size: 12px;
-      font-weight: 500;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      transition: all 0.15s;
-      white-space: nowrap;
+      padding: 6px 12px; border-radius: 6px; border: 1px solid var(--gray-200); background: white;
+      color: var(--gray-700); font-size: 12px; font-weight: 500; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px; transition: all 0.15s; white-space: nowrap;
     }
     .btn:hover { background: var(--gray-50); border-color: var(--gray-300); }
     .btn svg { width: 14px; height: 14px; flex-shrink: 0; }
 
-    .btn-primary {
-      background: var(--blue);
-      border-color: var(--blue);
-      color: white;
-    }
+    .btn-primary { background: var(--blue); border-color: var(--blue); color: white; }
     .btn-primary:hover { background: var(--blue-dark); border-color: var(--blue-dark); }
     .btn-primary.active { background: #1D4ED8; border-color: #1D4ED8; }
 
-    .btn-ghost {
-      background: transparent;
-      border-color: transparent;
-      color: var(--gray-600);
-    }
-    .btn-ghost:hover { background: var(--gray-100); border-color: var(--gray-100); }
+    .btn-success { background: var(--green); border-color: var(--green); color: white; }
+    .btn-success:hover { background: #059669; border-color: #059669; }
+    .btn-success.active { background: #047857; border-color: #047857; }
 
+    .btn-ghost { background: transparent; border-color: transparent; color: var(--gray-600); }
+    .btn-ghost:hover { background: var(--gray-100); border-color: var(--gray-100); }
     .btn-danger { color: var(--red); }
     .btn-danger:hover { background: var(--red-light); border-color: #FECACA; }
 
     /* ===== MAIN CONTENT ===== */
-    .main-content {
-      flex: 1;
-      display: flex;
-      overflow: hidden;
-    }
+    .main-content { flex: 1; display: flex; overflow: hidden; }
 
-    /* ===== CANVAS AREA ===== */
-    .canvas-area {
-      flex: 1;
-      overflow: auto;
-      padding: 14px;
-    }
+    /* ===== CANVAS VIEW ===== */
+    .canvas-view { flex: 1; display: flex; overflow: hidden; }
+    .canvas-area { flex: 1; overflow: auto; padding: 14px; }
 
     /* ===== BMC GRID ===== */
     .bmc-grid {
@@ -238,7 +131,6 @@
       height: calc(100vh - var(--header-height) - 28px);
     }
 
-    /* Grid placement */
     .s-kp   { grid-column: 1 / 3;  grid-row: 1 / 3; }
     .s-ka   { grid-column: 3 / 5;  grid-row: 1; }
     .s-kr   { grid-column: 3 / 5;  grid-row: 2; }
@@ -251,590 +143,321 @@
 
     /* ===== SECTION CARD ===== */
     .section {
-      background: white;
-      border-radius: 8px;
-      border: 1px solid var(--gray-200);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      transition: box-shadow 0.2s, border-color 0.2s;
-      position: relative;
+      background: white; border-radius: 8px; border: 1px solid var(--gray-200);
+      display: flex; flex-direction: column; overflow: hidden;
+      transition: box-shadow 0.2s, border-color 0.2s; position: relative;
     }
     .section:hover { box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
     .section:focus-within { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(59,130,246,0.1); }
 
-    /* Color accent bars */
-    .s-kp .section-accent,
-    .s-ka .section-accent,
-    .s-kr .section-accent { background: var(--blue); }
+    .s-kp .section-accent, .s-ka .section-accent, .s-kr .section-accent { background: var(--blue); }
     .s-vp .section-accent { background: var(--purple); }
-    .s-cr .section-accent,
-    .s-ch .section-accent,
-    .s-cs .section-accent { background: var(--green); }
+    .s-cr .section-accent, .s-ch .section-accent, .s-cs .section-accent { background: var(--green); }
     .s-cost .section-accent { background: var(--amber); }
     .s-rev  .section-accent { background: var(--green); }
-
-    .section-accent {
-      height: 3px;
-      flex-shrink: 0;
-    }
+    .section-accent { height: 3px; flex-shrink: 0; }
 
     .section-header {
-      padding: 7px 8px 5px;
-      display: flex;
-      align-items: flex-start;
-      gap: 6px;
-      border-bottom: 1px solid var(--gray-100);
-      flex-shrink: 0;
+      padding: 7px 8px 5px; display: flex; align-items: flex-start; gap: 6px;
+      border-bottom: 1px solid var(--gray-100); flex-shrink: 0;
     }
-
     .section-icon { font-size: 15px; flex-shrink: 0; margin-top: 1px; line-height: 1; }
-
     .section-titles { flex: 1; min-width: 0; }
     .section-title {
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--gray-700);
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      font-size: 10px; font-weight: 700; color: var(--gray-700); text-transform: uppercase;
+      letter-spacing: 0.4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-    .section-subtitle {
-      font-size: 9px;
-      color: var(--gray-400);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .section-header-right {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      flex-shrink: 0;
-    }
+    .section-subtitle { font-size: 9px; color: var(--gray-400); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .section-header-right { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
 
     .quality-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--gray-200);
-      transition: background 0.4s;
-      flex-shrink: 0;
+      width: 7px; height: 7px; border-radius: 50%; background: var(--gray-200);
+      transition: background 0.4s; flex-shrink: 0;
     }
-
     .guide-btn {
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      border: 1.5px solid var(--gray-200);
-      background: transparent;
-      color: var(--gray-400);
-      font-size: 10px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      transition: all 0.15s;
-      line-height: 1;
+      width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--gray-200);
+      background: transparent; color: var(--gray-400); font-size: 10px; font-weight: 700;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; transition: all 0.15s; line-height: 1;
     }
-    .guide-btn:hover {
-      background: var(--blue);
-      color: white;
-      border-color: var(--blue);
-    }
-
-    .section-body {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      min-height: 0;
-    }
-
-    .section textarea {
-      flex: 1;
-      width: 100%;
-      border: none;
-      outline: none;
-      resize: none;
-      font-size: 11.5px;
-      line-height: 1.55;
-      color: var(--gray-700);
-      font-family: inherit;
-      padding: 7px 8px;
-      background: transparent;
-    }
-    .section textarea::placeholder {
-      color: var(--gray-300);
-      font-style: italic;
-      font-size: 11px;
-    }
+    .guide-btn:hover { background: var(--blue); color: white; border-color: var(--blue); }
 
     .section-footer {
-      padding: 3px 8px;
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      border-top: 1px solid var(--gray-100);
-      flex-shrink: 0;
+      padding: 3px 8px; display: flex; align-items: center; justify-content: flex-end;
+      border-top: 1px solid var(--gray-100); flex-shrink: 0;
     }
-    .word-count {
-      font-size: 9px;
-      color: var(--gray-300);
+    .entry-count { font-size: 9px; color: var(--gray-300); }
+
+    /* ===== ENTRY SYSTEM ===== */
+    .section-entries {
+      flex: 1; overflow-y: auto; padding: 4px 6px;
+      display: flex; flex-direction: column; gap: 4px; min-height: 0;
     }
 
-    /* ===== EVALUATION SIDEBAR ===== */
-    .eval-sidebar {
-      width: 0;
-      overflow: hidden;
-      transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      background: white;
-      border-left: 1px solid var(--gray-200);
+    .entry-card {
+      background: var(--gray-50); border: 1px solid var(--gray-200);
+      border-radius: 6px; overflow: hidden;
+      border-left: 3px solid var(--gray-300); transition: border-color 0.2s;
       flex-shrink: 0;
-      display: flex;
-      flex-direction: column;
+    }
+    .entry-card.expanded { border-left-color: var(--blue); }
+
+    .entry-header {
+      display: flex; align-items: center; gap: 4px;
+      padding: 5px 6px; cursor: pointer; user-select: none;
+    }
+    .entry-toggle {
+      font-size: 9px; color: var(--gray-400); flex-shrink: 0;
+      transition: transform 0.2s; width: 10px; line-height: 1;
+    }
+    .entry-card.expanded .entry-toggle { transform: rotate(90deg); }
+
+    .entry-text-input {
+      flex: 1; border: none; background: transparent; font-size: 11px;
+      color: var(--gray-700); outline: none; font-family: inherit;
+      padding: 0; min-width: 0; cursor: text;
+    }
+    .entry-text-input::placeholder { color: var(--gray-300); font-style: italic; }
+
+    .entry-delete-btn {
+      width: 16px; height: 16px; border: none; background: transparent;
+      color: var(--gray-300); cursor: pointer; font-size: 15px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; border-radius: 3px; padding: 0; line-height: 1; transition: all 0.15s;
+    }
+    .entry-delete-btn:hover { background: var(--red-light); color: var(--red); }
+
+    .entry-body {
+      padding: 6px 8px 8px; border-top: 1px solid var(--gray-200);
+      display: none; background: white;
+    }
+    .entry-card.expanded .entry-body { display: block; }
+
+    .entry-fields-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 7px;
+    }
+
+    .entry-field {
+      display: flex; align-items: center; gap: 3px;
+      background: var(--gray-50); border: 1px solid var(--gray-200);
+      border-radius: 5px; padding: 3px 6px; transition: border-color 0.15s;
+    }
+    .entry-field:focus-within { border-color: var(--blue); }
+    .entry-field label {
+      font-size: 9px; color: var(--gray-400); white-space: nowrap;
+      flex-shrink: 0; cursor: default;
+    }
+    .entry-field input, .entry-field select {
+      flex: 1; border: none; background: transparent; font-size: 11px;
+      font-weight: 600; color: var(--gray-800); outline: none;
+      text-align: right; padding: 0; min-width: 0; font-family: inherit;
+    }
+    .entry-field input[type=number] { width: 48px; }
+    .entry-field select { text-align: left; font-weight: 500; cursor: pointer; }
+    .entry-field input::-webkit-outer-spin-button,
+    .entry-field input::-webkit-inner-spin-button { -webkit-appearance: none; }
+    .entry-field .unit { font-size: 9px; color: var(--gray-400); flex-shrink: 0; }
+    .entry-field.span2 { grid-column: span 2; }
+
+    .entry-beitrag {
+      display: flex; align-items: center; gap: 7px;
+      background: var(--gray-50); border: 1px solid var(--gray-100);
+      border-radius: 5px; padding: 4px 7px;
+    }
+    .entry-beitrag label { font-size: 9px; color: var(--gray-400); white-space: nowrap; flex-shrink: 0; }
+    .entry-beitrag input[type=range] { flex: 1; height: 3px; accent-color: var(--blue); cursor: pointer; }
+    .entry-beitrag .slider-val { font-size: 10px; font-weight: 700; color: var(--blue); min-width: 30px; text-align: right; }
+
+    .add-entry-btn {
+      width: 100%; padding: 5px; background: transparent;
+      border: 1px dashed var(--gray-200); border-radius: 6px;
+      color: var(--gray-400); font-size: 11px; cursor: pointer;
+      transition: all 0.15s; font-family: inherit; text-align: center;
+      flex-shrink: 0; margin-top: 2px;
+    }
+    .add-entry-btn:hover { background: var(--blue-light); border-color: var(--blue); color: var(--blue); }
+
+    /* ===== EVAL SIDEBAR ===== */
+    .eval-sidebar {
+      width: 0; overflow: hidden; transition: width 0.3s cubic-bezier(0.4,0,0.2,1);
+      background: white; border-left: 1px solid var(--gray-200);
+      flex-shrink: 0; display: flex; flex-direction: column;
     }
     .eval-sidebar.open { width: 310px; }
+    .eval-content { width: 310px; flex: 1; overflow-y: auto; padding: 16px 14px; }
 
-    .eval-content {
-      width: 310px;
-      flex: 1;
-      overflow-y: auto;
-      padding: 16px 14px;
-    }
+    .eval-header { margin-bottom: 14px; }
+    .eval-header h2 { font-size: 14px; font-weight: 700; color: var(--gray-900); }
+    .eval-header p { font-size: 11px; color: var(--gray-400); margin-top: 2px; }
 
-    .eval-header {
-      margin-bottom: 14px;
-    }
-    .eval-header h2 {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--gray-900);
-    }
-    .eval-header p {
-      font-size: 11px;
-      color: var(--gray-400);
-      margin-top: 2px;
-    }
-
-    /* Donut score */
     .score-wrapper {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 14px;
-      background: var(--gray-50);
-      border-radius: 10px;
-      margin-bottom: 16px;
+      display: flex; align-items: center; gap: 14px; padding: 14px;
+      background: var(--gray-50); border-radius: 10px; margin-bottom: 16px;
       border: 1px solid var(--gray-100);
     }
-
-    .score-donut {
-      position: relative;
-      width: 80px;
-      height: 80px;
-      flex-shrink: 0;
-    }
+    .score-donut { position: relative; width: 80px; height: 80px; flex-shrink: 0; }
     .score-donut svg { transform: rotate(-90deg); }
-    .score-donut .track {
-      fill: none;
-      stroke: var(--gray-100);
-      stroke-width: 7;
-    }
-    .score-donut .fill {
-      fill: none;
-      stroke-width: 7;
-      stroke-linecap: round;
-      transition: stroke-dashoffset 0.7s cubic-bezier(0.4, 0, 0.2, 1), stroke 0.4s;
-    }
-    .score-donut .inner {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
-    .score-pct {
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--gray-900);
-      line-height: 1;
-    }
+    .score-donut .track { fill: none; stroke: var(--gray-100); stroke-width: 7; }
+    .score-donut .fill { fill: none; stroke-width: 7; stroke-linecap: round; transition: stroke-dashoffset 0.7s cubic-bezier(0.4,0,0.2,1), stroke 0.4s; }
+    .score-donut .inner { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .score-pct { font-size: 20px; font-weight: 800; color: var(--gray-900); line-height: 1; }
     .score-pct span { font-size: 11px; }
-    .score-info h3 {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--gray-800);
-    }
-    .score-info p {
-      font-size: 11px;
-      color: var(--gray-500);
-      margin-top: 3px;
-      line-height: 1.4;
-    }
-    .score-badge {
-      display: inline-block;
-      margin-top: 6px;
-      padding: 2px 8px;
-      border-radius: 10px;
-      font-size: 10px;
-      font-weight: 600;
-    }
+    .score-info h3 { font-size: 13px; font-weight: 700; color: var(--gray-800); }
+    .score-info p { font-size: 11px; color: var(--gray-500); margin-top: 3px; line-height: 1.4; }
+    .score-badge { display: inline-block; margin-top: 6px; padding: 2px 8px; border-radius: 10px; font-size: 10px; font-weight: 600; }
 
-    /* Section list */
-    .eval-section-label {
-      font-size: 10px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: var(--gray-400);
-      margin: 0 0 6px;
-    }
-
-    .eval-item {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      padding: 6px 7px;
-      border-radius: 7px;
-      cursor: pointer;
-      margin-bottom: 2px;
-      transition: background 0.15s;
-    }
+    .eval-section-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: var(--gray-400); margin: 0 0 6px; }
+    .eval-item { display: flex; align-items: center; gap: 7px; padding: 6px 7px; border-radius: 7px; cursor: pointer; margin-bottom: 2px; transition: background 0.15s; }
     .eval-item:hover { background: var(--gray-50); }
     .eval-item:hover .eval-item-name { color: var(--blue); }
-
     .eval-item-icon { font-size: 13px; flex-shrink: 0; }
     .eval-item-body { flex: 1; min-width: 0; }
-    .eval-item-name {
-      font-size: 11px;
-      font-weight: 500;
-      color: var(--gray-700);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      transition: color 0.15s;
-    }
-    .eval-item-bar {
-      height: 3px;
-      background: var(--gray-100);
-      border-radius: 2px;
-      margin-top: 3px;
-      overflow: hidden;
-    }
-    .eval-item-bar-fill {
-      height: 100%;
-      border-radius: 2px;
-      transition: width 0.5s ease, background 0.3s;
-    }
-    .eval-item-pct {
-      font-size: 10px;
-      font-weight: 700;
-      min-width: 26px;
-      text-align: right;
-    }
+    .eval-item-name { font-size: 11px; font-weight: 500; color: var(--gray-700); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color 0.15s; }
+    .eval-item-bar { height: 3px; background: var(--gray-100); border-radius: 2px; margin-top: 3px; overflow: hidden; }
+    .eval-item-bar-fill { height: 100%; border-radius: 2px; transition: width 0.5s ease, background 0.3s; }
+    .eval-item-pct { font-size: 10px; font-weight: 700; min-width: 26px; text-align: right; }
+    .eval-metrics { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 4px; }
+    .eval-metric-chip { font-size: 10px; background: var(--blue-light); color: var(--blue-dark); border-radius: 4px; padding: 1px 5px; }
 
-    /* Recommendations */
     .recs-list { margin-top: 6px; }
-    .rec-card {
-      display: flex;
-      gap: 8px;
-      padding: 9px 10px;
-      border-radius: 8px;
-      background: var(--gray-50);
-      border: 1px solid var(--gray-100);
-      margin-bottom: 5px;
-    }
+    .rec-card { display: flex; gap: 8px; padding: 9px 10px; border-radius: 8px; background: var(--gray-50); border: 1px solid var(--gray-100); margin-bottom: 5px; }
     .rec-icon { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
     .rec-body { font-size: 11px; color: var(--gray-600); line-height: 1.45; }
     .rec-body strong { color: var(--gray-800); display: block; margin-bottom: 1px; font-size: 11px; }
-
-    .eval-tip {
-      margin-top: 14px;
-      padding: 10px 12px;
-      background: var(--blue-light);
-      border-radius: 8px;
-      font-size: 11px;
-      color: #1E40AF;
-      line-height: 1.5;
-    }
+    .eval-tip { margin-top: 14px; padding: 10px 12px; background: var(--blue-light); border-radius: 8px; font-size: 11px; color: #1E40AF; line-height: 1.5; }
 
     /* ===== GUIDE MODAL ===== */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.45);
-      z-index: 100;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
+    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 100; display: none; align-items: center; justify-content: center; padding: 20px; }
     .modal-overlay.open { display: flex; }
-
-    .modal {
-      background: white;
-      border-radius: 14px;
-      padding: 0;
-      width: 100%;
-      max-width: 480px;
-      max-height: 85vh;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 25px 60px rgba(0,0,0,0.25);
-      animation: modal-in 0.2s ease;
-    }
-    @keyframes modal-in {
-      from { opacity: 0; transform: scale(0.95) translateY(10px); }
-      to   { opacity: 1; transform: scale(1) translateY(0); }
-    }
-
-    .modal-head {
-      padding: 20px 20px 16px;
-      border-bottom: 1px solid var(--gray-100);
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-    }
+    .modal { background: white; border-radius: 14px; width: 100%; max-width: 480px; max-height: 85vh; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 25px 60px rgba(0,0,0,0.25); animation: modal-in 0.2s ease; }
+    @keyframes modal-in { from { opacity:0; transform:scale(0.95) translateY(10px); } to { opacity:1; transform:scale(1) translateY(0); } }
+    .modal-head { padding: 20px 20px 16px; border-bottom: 1px solid var(--gray-100); display: flex; align-items: flex-start; gap: 12px; }
     .modal-head-icon { font-size: 28px; flex-shrink: 0; }
     .modal-head-text { flex: 1; }
-    .modal-head-text h2 {
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--gray-900);
-    }
-    .modal-head-text p {
-      font-size: 12px;
-      color: var(--gray-400);
-      margin-top: 2px;
-    }
-    .modal-close {
-      width: 30px;
-      height: 30px;
-      border: none;
-      background: var(--gray-100);
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 18px;
-      color: var(--gray-500);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background 0.15s;
-      flex-shrink: 0;
-    }
+    .modal-head-text h2 { font-size: 17px; font-weight: 700; color: var(--gray-900); }
+    .modal-head-text p { font-size: 12px; color: var(--gray-400); margin-top: 2px; }
+    .modal-close { width: 30px; height: 30px; border: none; background: var(--gray-100); border-radius: 8px; cursor: pointer; font-size: 18px; color: var(--gray-500); display: flex; align-items: center; justify-content: center; transition: background 0.15s; flex-shrink: 0; }
     .modal-close:hover { background: var(--gray-200); }
-
-    .modal-body {
-      overflow-y: auto;
-      padding: 16px 20px 20px;
-    }
-
-    .modal-desc {
-      font-size: 13px;
-      color: var(--gray-600);
-      line-height: 1.55;
-      margin-bottom: 16px;
-    }
-
+    .modal-body { overflow-y: auto; padding: 16px 20px 20px; }
+    .modal-desc { font-size: 13px; color: var(--gray-600); line-height: 1.55; margin-bottom: 16px; }
     .modal-section { margin-bottom: 14px; }
-    .modal-section-title {
-      font-size: 10px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: var(--gray-400);
-      margin-bottom: 8px;
-    }
+    .modal-section-title { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--gray-400); margin-bottom: 8px; }
     .question-list { list-style: none; }
-    .question-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      padding: 7px 0;
-      font-size: 13px;
-      color: var(--gray-700);
-      border-bottom: 1px solid var(--gray-100);
-      line-height: 1.45;
-    }
+    .question-list li { display: flex; align-items: flex-start; gap: 8px; padding: 7px 0; font-size: 13px; color: var(--gray-700); border-bottom: 1px solid var(--gray-100); line-height: 1.45; }
     .question-list li:last-child { border-bottom: none; }
-    .question-arrow {
-      color: var(--blue);
-      font-weight: 700;
-      flex-shrink: 0;
-      margin-top: 1px;
-    }
-
-    .modal-tip {
-      padding: 11px 13px;
-      background: #EFF6FF;
-      border-left: 3px solid var(--blue);
-      border-radius: 0 8px 8px 0;
-      font-size: 12px;
-      color: #1E40AF;
-      line-height: 1.5;
-    }
+    .question-arrow { color: var(--blue); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+    .modal-tip { padding: 11px 13px; background: #EFF6FF; border-left: 3px solid var(--blue); border-radius: 0 8px 8px 0; font-size: 12px; color: #1E40AF; line-height: 1.5; }
     .modal-tip strong { font-weight: 700; }
 
-    /* Current content preview in modal */
-    .modal-current {
-      padding: 10px 12px;
-      background: var(--gray-50);
-      border-radius: 8px;
-      font-size: 12px;
-      color: var(--gray-600);
-      line-height: 1.5;
-      margin-bottom: 14px;
-      border: 1px solid var(--gray-100);
-      max-height: 100px;
-      overflow-y: auto;
-      white-space: pre-wrap;
+    /* ===== BUSINESS CASE VIEW ===== */
+    .bc-view { flex: 1; display: none; flex-direction: column; overflow: hidden; background: #EFF2F7; }
+    .bc-view.open { display: flex; }
+    .bc-scroll { flex: 1; overflow-y: auto; padding: 24px; }
+    .bc-inner { max-width: 960px; margin: 0 auto; }
+
+    .bc-section {
+      background: white; border-radius: 12px; border: 1px solid var(--gray-200);
+      padding: 20px; margin-bottom: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.04);
     }
-    .modal-current-label {
-      font-size: 10px;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--gray-400);
-      letter-spacing: 0.5px;
-      margin-bottom: 6px;
+    .bc-section-title {
+      font-size: 12px; font-weight: 700; color: var(--gray-600); text-transform: uppercase;
+      letter-spacing: 0.6px; margin-bottom: 16px; display: flex; align-items: center; gap: 7px;
     }
 
-    /* ===== NOTIFICATION TOAST ===== */
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      padding: 10px 16px;
-      background: var(--gray-800);
-      color: white;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 500;
-      z-index: 200;
-      opacity: 0;
-      transform: translateY(6px);
-      transition: all 0.25s;
-      pointer-events: none;
-      display: flex;
-      align-items: center;
-      gap: 6px;
+    /* Success score */
+    .bc-hero { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .bc-score-ring {
+      width: 100px; height: 100px; border-radius: 50%; display: flex; align-items: center;
+      justify-content: center; flex-shrink: 0; font-size: 26px; font-weight: 900;
+      color: white; box-shadow: 0 4px 16px rgba(0,0,0,0.15);
     }
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .bc-score-info { flex: 1; min-width: 200px; }
+    .bc-score-info h2 { font-size: 20px; font-weight: 800; color: var(--gray-900); }
+    .bc-score-info .sub { font-size: 12px; color: var(--gray-400); margin-top: 4px; }
+    .bc-kpi-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .bc-kpi-chip { font-size: 11px; border-radius: 6px; padding: 3px 9px; font-weight: 600; }
+    .bc-summary-text { font-size: 13px; color: var(--gray-600); line-height: 1.7; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--gray-100); }
+
+    /* Financial model */
+    .bc-fin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+    .bc-fin-col h4 { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; padding-bottom: 8px; border-bottom: 2px solid; margin-bottom: 8px; }
+    .bc-fin-col.rev h4 { color: var(--green); border-color: var(--green); }
+    .bc-fin-col.cost h4 { color: var(--red); border-color: var(--red); }
+    .bc-fin-row { display: flex; justify-content: space-between; align-items: center; padding: 4px 8px; font-size: 12px; margin-bottom: 2px; border-radius: 4px; }
+    .bc-fin-row:nth-child(even) { background: var(--gray-50); }
+    .bc-fin-row .flabel { color: var(--gray-600); }
+    .bc-fin-row .fval { font-weight: 600; color: var(--gray-800); }
+    .bc-fin-total { display: flex; justify-content: space-between; padding: 8px 10px; background: var(--gray-800); color: white; border-radius: 6px; font-size: 12px; font-weight: 700; margin-top: 8px; }
+
+    .bc-roi-strip { display: flex; align-items: stretch; background: var(--gray-50); border: 1px solid var(--gray-100); border-radius: 10px; overflow: hidden; }
+    .bc-roi-cell { flex: 1; padding: 14px 12px; text-align: center; border-right: 1px solid var(--gray-200); }
+    .bc-roi-cell:last-child { border-right: none; }
+    .bc-roi-val { font-size: 22px; font-weight: 800; line-height: 1; }
+    .bc-roi-label { font-size: 10px; color: var(--gray-400); margin-top: 4px; }
+    .bc-empty-fin { text-align: center; padding: 24px; color: var(--gray-400); font-size: 13px; background: var(--gray-50); border-radius: 8px; }
+
+    /* Chancen & Risiken */
+    .bc-cr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .bc-cr-col h4 { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; padding-bottom: 8px; border-bottom: 2px solid; margin-bottom: 8px; }
+    .bc-cr-col.chancen h4 { color: var(--green); border-color: var(--green); }
+    .bc-cr-col.risiken h4 { color: var(--red); border-color: var(--red); }
+    .bc-cr-item { display: flex; gap: 8px; padding: 8px 10px; border-radius: 7px; margin-bottom: 5px; line-height: 1.4; }
+    .bc-cr-item.chance { background: #F0FDF4; }
+    .bc-cr-item.risiko { background: #FEF2F2; }
+    .bc-cr-item .cr-icon { flex-shrink: 0; font-size: 13px; margin-top: 1px; }
+    .bc-cr-item .cr-text { font-size: 12px; }
+    .bc-cr-item .cr-text strong { display: block; font-size: 11px; margin-bottom: 2px; }
+    .bc-cr-item.chance .cr-text strong { color: #065F46; }
+    .bc-cr-item.risiko .cr-text strong { color: #991B1B; }
+    .bc-cr-item.chance .cr-text { color: #065F46; }
+    .bc-cr-item.risiko .cr-text { color: #7F1D1D; }
+    .bc-cr-empty { font-size: 11px; color: var(--gray-400); font-style: italic; padding: 6px; }
+
+    /* Canvas summary */
+    .bc-canvas-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .bc-ci { background: var(--gray-50); border: 1px solid var(--gray-200); border-radius: 8px; padding: 10px; }
+    .bc-ci-head { display: flex; align-items: center; gap: 6px; margin-bottom: 7px; }
+    .bc-ci-icon { font-size: 15px; }
+    .bc-ci-title { font-size: 11px; font-weight: 600; color: var(--gray-700); flex: 1; }
+    .bc-ci-score { font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 4px; }
+    .bc-ci-entries { list-style: none; }
+    .bc-ci-entries li { font-size: 11px; color: var(--gray-600); padding: 2px 0; display: flex; align-items: flex-start; gap: 4px; }
+    .bc-ci-entries li::before { content: '·'; color: var(--gray-300); flex-shrink: 0; margin-top: 1px; }
+    .bc-ci-empty { font-size: 11px; color: var(--gray-300); font-style: italic; }
+
+    /* Recommendations */
+    .bc-rec-list { display: flex; flex-direction: column; gap: 8px; }
+    .bc-rec-item { display: flex; gap: 10px; padding: 11px 13px; border-radius: 8px; background: var(--gray-50); border: 1px solid var(--gray-100); border-left: 3px solid var(--gray-300); }
+    .bc-rec-item.high { border-left-color: var(--red); }
+    .bc-rec-item.medium { border-left-color: var(--amber); }
+    .bc-rec-item.low { border-left-color: var(--green); }
+    .bc-rec-icon { font-size: 16px; flex-shrink: 0; }
+    .bc-rec-body { font-size: 12px; color: var(--gray-600); line-height: 1.5; }
+    .bc-rec-body strong { display: block; color: var(--gray-800); font-size: 12px; margin-bottom: 2px; }
+    .bc-footnote { text-align: center; font-size: 11px; color: var(--gray-300); margin-top: 8px; }
+
+    /* ===== TOAST ===== */
+    .toast { position: fixed; bottom: 20px; right: 20px; padding: 10px 16px; background: var(--gray-800); color: white; border-radius: 8px; font-size: 12px; font-weight: 500; z-index: 200; opacity: 0; transform: translateY(6px); transition: all 0.25s; pointer-events: none; display: flex; align-items: center; gap: 6px; }
+    .toast.show { opacity: 1; transform: translateY(0); }
 
     /* ===== COMPLETION BANNER ===== */
-    .completion-banner {
-      display: none;
-      position: fixed;
-      top: 70px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: linear-gradient(135deg, #059669, #10B981);
-      color: white;
-      padding: 12px 24px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 600;
-      z-index: 50;
-      box-shadow: 0 8px 24px rgba(16,185,129,0.4);
-      animation: bounce-in 0.4s ease;
-    }
-    @keyframes bounce-in {
-      0% { opacity: 0; transform: translateX(-50%) scale(0.9); }
-      60% { transform: translateX(-50%) scale(1.03); }
-      100% { opacity: 1; transform: translateX(-50%) scale(1); }
-    }
+    .completion-banner { display: none; position: fixed; top: 70px; left: 50%; transform: translateX(-50%); background: linear-gradient(135deg, #059669, #10B981); color: white; padding: 12px 24px; border-radius: 12px; font-size: 13px; font-weight: 600; z-index: 50; box-shadow: 0 8px 24px rgba(16,185,129,0.4); animation: bounce-in 0.4s ease; }
+    @keyframes bounce-in { 0% { opacity:0; transform:translateX(-50%) scale(0.9); } 60% { transform:translateX(-50%) scale(1.03); } 100% { opacity:1; transform:translateX(-50%) scale(1); } }
     .completion-banner.show { display: block; }
 
-    /* ===== METRICS ROW ===== */
-    .metrics-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      padding: 5px 10px 4px;
-      border-top: 1px solid var(--gray-100);
-      background: var(--gray-50);
-    }
-    .metric-item {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      background: white;
-      border: 1px solid var(--gray-200);
-      border-radius: 6px;
-      padding: 3px 8px;
-      flex: 1;
-      min-width: 120px;
-      transition: border-color 0.15s;
-    }
-    .metric-item:focus-within {
-      border-color: var(--blue);
-    }
-    .metric-label {
-      font-size: 10px;
-      color: var(--gray-500);
-      white-space: nowrap;
-      flex-shrink: 0;
-      cursor: help;
-    }
-    .metric-input {
-      width: 42px;
-      border: none;
-      background: transparent;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--gray-800);
-      text-align: right;
-      outline: none;
-      padding: 0;
-      margin-left: auto;
-    }
-    .metric-input::placeholder { color: var(--gray-300); font-weight: 400; }
-    .metric-input::-webkit-outer-spin-button,
-    .metric-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-    .metric-unit {
-      font-size: 10px;
-      color: var(--gray-400);
-      flex-shrink: 0;
-    }
-    .eval-metrics {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-      margin-top: 4px;
-    }
-    .eval-metric-chip {
-      font-size: 10px;
-      background: var(--blue-light);
-      color: var(--blue-dark);
-      border-radius: 4px;
-      padding: 2px 6px;
-    }
-    .eval-metric-chip strong { font-weight: 600; }
-
-    /* ===== PRINT STYLES ===== */
+    /* ===== PRINT ===== */
     @media print {
       :root { --header-height: 0px; }
       .header-actions, .eval-sidebar, .guide-btn, .section-footer { display: none !important; }
       .main-content { display: block; }
       .header { padding: 8px 16px; box-shadow: none; }
       .canvas-area { padding: 8px; overflow: visible; }
-      .bmc-grid {
-        height: auto !important;
-        grid-template-rows: 180px 180px 120px;
-      }
+      .bmc-grid { height: auto !important; grid-template-rows: 180px 180px 120px; }
       body { background: white; overflow: visible; }
       html, body { height: auto; overflow: visible; }
       .app { height: auto; }
       .section { break-inside: avoid; }
+      .bc-view { display: none !important; }
     }
   </style>
 </head>
@@ -869,263 +492,208 @@
 
     <div class="header-divider"></div>
 
-    <!-- Overall score -->
     <div class="header-score" id="header-score">
       <div>
         <div class="header-score-label">Vollständigkeit</div>
         <div class="header-score-bar">
-          <div class="header-score-bar-fill" id="header-score-bar" style="width: 0%;"></div>
+          <div class="header-score-bar-fill" id="header-score-bar" style="width:0%;"></div>
         </div>
       </div>
       <div class="header-score-value" id="header-score-value">0%</div>
     </div>
 
     <div class="header-actions">
+      <button class="btn btn-success" id="bc-btn" onclick="toggleBC()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18 9l-5-5-4 4-3-3"/></svg>
+        Business Case
+      </button>
       <button class="btn btn-primary" id="eval-btn" onclick="toggleEval()">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
         Bewertung
       </button>
-      <button class="btn" onclick="window.print()" title="Drucken">
+      <button class="btn" onclick="window.print()">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
         Drucken
       </button>
-      <button class="btn" onclick="exportJSON()" title="Als JSON exportieren">
+      <button class="btn" onclick="exportJSON()">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         Export
       </button>
-      <button class="btn btn-danger" onclick="confirmReset()" title="Zurücksetzen">
+      <button class="btn btn-danger" onclick="confirmReset()">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 109-9M3 12H1m2 0l2-2m-2 2l2 2"/></svg>
         Reset
       </button>
     </div>
   </header>
 
-  <!-- ===== MAIN CONTENT ===== -->
-  <div class="main-content">
-
-    <!-- Canvas Area -->
+  <!-- ===== CANVAS + EVAL ===== -->
+  <div class="canvas-view" id="canvas-view">
     <div class="canvas-area">
-      <div class="bmc-grid" id="bmc-grid">
-        <!-- Rendered by JS -->
-      </div>
+      <div class="bmc-grid" id="bmc-grid"></div>
     </div>
-
-    <!-- Evaluation Sidebar -->
     <aside class="eval-sidebar" id="eval-sidebar">
-      <div class="eval-content" id="eval-content">
-        <!-- Rendered by JS -->
-      </div>
+      <div class="eval-content" id="eval-content"></div>
     </aside>
-
   </div>
-</div>
 
-<!-- ===== GUIDE MODAL ===== -->
+  <!-- ===== BUSINESS CASE VIEW ===== -->
+  <div class="bc-view" id="bc-view">
+    <div class="bc-scroll">
+      <div class="bc-inner" id="bc-content"></div>
+    </div>
+  </div>
+
+</div><!-- .app -->
+
+<!-- GUIDE MODAL -->
 <div class="modal-overlay" id="modal-overlay">
-  <div class="modal" id="modal">
-    <!-- Rendered by JS -->
-  </div>
+  <div class="modal" id="modal"></div>
 </div>
 
-<!-- ===== TOAST ===== -->
+<!-- TOAST -->
 <div class="toast" id="toast"></div>
 
-<!-- ===== COMPLETION BANNER ===== -->
+<!-- COMPLETION BANNER -->
 <div class="completion-banner" id="completion-banner">🎉 Canvas vollständig ausgearbeitet!</div>
 
 <script>
 // =============================================================================
-// DATA: Section definitions
+// SECTIONS
 // =============================================================================
 const SECTIONS = [
   {
     id: 'kp', cssClass: 's-kp',
     title: 'Schlüsselpartner', subtitle: 'Key Partners', icon: '🤝',
-    placeholder: 'Wer sind Ihre wichtigsten Partner?\nWelche Lieferanten sind unverzichtbar?',
-    metrics: [
-      { key: 'importance', label: 'Strat. Wichtigkeit', unit: '%', min: 0, max: 100, tip: 'Wie wichtig ist dieser Partner strategisch? (0 = unwichtig, 100 = unverzichtbar)' },
-      { key: 'dependency',  label: 'Abhängigkeit',      unit: '%', min: 0, max: 100, tip: 'Wie hoch ist die Abhängigkeit von diesem Partner? (100 = kein Ersatz möglich)' }
+    entryPlaceholder: 'Partner- oder Lieferantenname…',
+    entryFields: [
+      { key: 'kosten',        label: 'Kosten/Mt',    unit: 'CHF', type: 'number', min: 0, financial: 'cost' },
+      { key: 'wichtigkeit',   label: 'Wichtigkeit',  unit: '%',   type: 'number', min: 0, max: 100 },
+      { key: 'abhaengigkeit', label: 'Abhängigkeit', unit: '%',   type: 'number', min: 0, max: 100 }
     ],
     guide: {
-      description: 'Das Netzwerk aus Lieferanten und Partnern, die Ihr Geschäftsmodell zum Laufen bringen. Partnerschaften helfen, Risiken zu reduzieren und Ressourcen zu optimieren.',
-      questions: [
-        'Wer sind Ihre wichtigsten Partner und Allianzen?',
-        'Wer sind Ihre wichtigsten Lieferanten?',
-        'Welche Schlüsselressourcen beziehen Sie von Partnern?',
-        'Welche Schlüsselaktivitäten führen Partner aus?',
-        'Warum gehen Sie diese Partnerschaften ein? (Optimierung, Risikoreduktion, Ressourcenzugang)',
-        'Welche Partnerschaften sind strategisch unverzichtbar?'
-      ],
-      tip: 'Motivationen für Partnerschaften: Optimierung & Skaleneffekte, Risiko- und Unsicherheitsreduktion, Zugang zu bestimmten Ressourcen und Aktivitäten (z.B. Lizenzen, Knowhow).'
+      description: 'Das Netzwerk aus Lieferanten und Partnern, die Ihr Geschäftsmodell zum Laufen bringen.',
+      questions: ['Wer sind Ihre wichtigsten Partner?','Wer sind Ihre wichtigsten Lieferanten?','Welche Ressourcen beziehen Sie von Partnern?','Welche Aktivitäten führen Partner aus?','Welche Partnerschaften sind strategisch unverzichtbar?'],
+      tip: 'Motivationen: Optimierung & Skaleneffekte, Risikoreduktion, Zugang zu Ressourcen (Lizenzen, Knowhow).'
     }
   },
   {
     id: 'ka', cssClass: 's-ka',
     title: 'Schlüsselaktivitäten', subtitle: 'Key Activities', icon: '⚙️',
-    placeholder: 'Welche Aktivitäten sind für Ihr Wertangebot unerlässlich?',
-    metrics: [
-      { key: 'timeShare',  label: 'Zeitanteil',           unit: '%', min: 0, max: 100, tip: 'Wie viel % der Gesamtarbeitszeit entfällt auf diese Aktivitäten?' },
-      { key: 'automation', label: 'Automatisierungsgrad', unit: '%', min: 0, max: 100, tip: 'Welcher Anteil dieser Aktivitäten ist bereits automatisiert?' }
+    entryPlaceholder: 'Aktivität beschreiben…',
+    entryFields: [
+      { key: 'zeitaufwand',    label: 'Zeitaufwand',     unit: 'h/Mt', type: 'number', min: 0 },
+      { key: 'kosten',         label: 'Kosten/Mt',       unit: 'CHF',  type: 'number', min: 0, financial: 'cost' },
+      { key: 'automatisierbar',label: 'Automatisierbar', unit: '%',    type: 'number', min: 0, max: 100 }
     ],
     guide: {
-      description: 'Die wichtigsten Dinge, die Ihr Unternehmen tun muss, damit das Geschäftsmodell funktioniert und Wert geliefert wird.',
-      questions: [
-        'Welche Schlüsselaktivitäten erfordert Ihr Wertangebot?',
-        'Welche Aktivitäten sind für Ihre Vertriebskanäle notwendig?',
-        'Welche Aktivitäten sind für Ihre Kundenbeziehungen wichtig?',
-        'Welche Aktivitäten generieren Ihre Einnahmequellen?',
-        'Sind Ihre Aktivitäten eher Produktion, Problemlösung oder Plattform-/Netzwerkbetrieb?'
-      ],
-      tip: 'Kategorien: Produktion (Herstellung, Lieferung), Problemlösung (Beratung, Dienstleistungen), Plattform/Netzwerk (Betrieb und Wartung einer Plattform, z.B. Software).'
+      description: 'Die wichtigsten Dinge, die Ihr Unternehmen tun muss, damit das Geschäftsmodell funktioniert.',
+      questions: ['Welche Aktivitäten erfordert Ihr Wertangebot?','Welche Aktivitäten sind für Ihre Kanäle nötig?','Welche Aktivitäten generieren Einnahmen?','Produktion, Problemlösung oder Plattform?'],
+      tip: 'Kategorien: Produktion (Herstellung), Problemlösung (Beratung), Plattform/Netzwerk (Betrieb).'
     }
   },
   {
     id: 'kr', cssClass: 's-kr',
     title: 'Schlüsselressourcen', subtitle: 'Key Resources', icon: '🏗️',
-    placeholder: 'Welche Ressourcen benötigen Sie, um Ihren Wert zu liefern?',
-    metrics: [
-      { key: 'workload',  label: 'Arbeitsgrad Personen', unit: '%', min: 0, max: 100, tip: 'Durchschnittlicher Arbeitsgrad der eingesetzten Personen (z.B. 80% = Teilzeit).' },
-      { key: 'capacity',  label: 'Kapazitätsauslastung', unit: '%', min: 0, max: 100, tip: 'Wie ausgelastet sind Ihre physischen/technischen Ressourcen?' }
+    entryPlaceholder: 'Ressource benennen…',
+    entryFields: [
+      { key: 'kosten',    label: 'Kosten/Mt', unit: 'CHF', type: 'number', min: 0, financial: 'cost' },
+      { key: 'auslastung',label: 'Auslastung', unit: '%',  type: 'number', min: 0, max: 100 },
+      { key: 'typ',       label: 'Typ',        unit: '',   type: 'select', options: ['Mensch','Maschine','IP/Daten','Finanziell'] }
     ],
     guide: {
       description: 'Die wichtigsten Vermögenswerte, die erforderlich sind, damit Ihr Geschäftsmodell funktioniert.',
-      questions: [
-        'Welche Schlüsselressourcen erfordert Ihr Wertangebot?',
-        'Welche physischen Ressourcen brauchen Sie? (Gebäude, Maschinen, Fahrzeuge)',
-        'Welche intellektuellen Ressourcen sind zentral? (Marken, Patente, Knowhow, Daten)',
-        'Welche menschlichen Ressourcen sind kritisch?',
-        'Welche finanziellen Ressourcen werden benötigt?',
-        'Welche Ressourcen beziehen Sie von Partnern?'
-      ],
-      tip: 'Ressourcentypen: Physisch (Fabriken, Logistik), Intellektuell (IP, Kundendaten), Menschlich (Talente, Expertise), Finanziell (Kapital, Kreditlinien, Aktienoptionen).'
+      questions: ['Welche Ressourcen erfordert Ihr Wertangebot?','Welche physischen Ressourcen brauchen Sie?','Welche intellektuellen Ressourcen sind zentral?','Welche menschlichen Ressourcen sind kritisch?'],
+      tip: 'Ressourcentypen: Physisch, Intellektuell (IP, Daten), Menschlich (Talente), Finanziell (Kapital).'
     }
   },
   {
     id: 'vp', cssClass: 's-vp',
     title: 'Wertangebote', subtitle: 'Value Propositions', icon: '💎',
-    placeholder: 'Welchen einzigartigen Wert schaffen Sie für Ihre Kunden?\nWelches Problem lösen Sie?',
-    metrics: [
-      { key: 'differentiation', label: 'Differenzierung',  unit: '%', min: 0, max: 100, tip: 'Wie stark unterscheiden Sie sich vom Wettbewerb? (0 = austauschbar, 100 = einzigartig)' },
-      { key: 'customerValue',   label: 'Kundenwert-Score', unit: '/10', min: 0, max: 10, step: 0.5, tip: 'Wie hoch schätzen Kunden den Wert Ihres Angebots? (0 = kein Wert, 10 = sehr hoher Wert)' }
+    entryPlaceholder: 'Wertangebot beschreiben…',
+    entryFields: [
+      { key: 'zahlungsbereitschaft', label: 'Zahlungsbereitschaft', unit: '%',  type: 'number', min: 0, max: 100 },
+      { key: 'differenzierung',      label: 'Differenzierung',      unit: '%',  type: 'number', min: 0, max: 100 },
+      { key: 'marktpotenzial',       label: 'Marktpotenzial',       unit: 'CHF',type: 'number', min: 0 }
     ],
     guide: {
-      description: 'Das Bündel aus Produkten und Dienstleistungen, das für Ihr Kundensegment Wert schafft. Das Herzstück Ihres Geschäftsmodells.',
-      questions: [
-        'Welchen Wert liefern Sie an Ihre Kunden?',
-        'Welches Kundenproblem helfen Sie zu lösen?',
-        'Welches Kundenbedürfnis erfüllen Sie?',
-        'Was unterscheidet Sie wesentlich vom Wettbewerb?',
-        'Warum sollte der Kunde Sie und nicht die Konkurrenz wählen?',
-        'Was macht Ihr Angebot einzigartig (Neuheit, Preis, Design, Marke, Zugänglichkeit)?',
-        'Welche Jobs erledigt Ihr Angebot für den Kunden?'
-      ],
-      tip: 'Wertquellen: Neuheit, Leistung, Anpassung, Design, Marke/Status, Preis, Kosteneinsparung, Risikoreduktion, Zugänglichkeit, Bequemlichkeit/Benutzerfreundlichkeit.'
+      description: 'Das Bündel aus Produkten und Dienstleistungen, das für Ihr Kundensegment Wert schafft.',
+      questions: ['Welchen Wert liefern Sie?','Welches Kundenproblem lösen Sie?','Was unterscheidet Sie vom Wettbewerb?','Was macht Ihr Angebot einzigartig?'],
+      tip: 'Wertquellen: Neuheit, Leistung, Design, Preis, Kosteneinsparung, Risikoreduktion, Zugänglichkeit.'
     }
   },
   {
     id: 'cr', cssClass: 's-cr',
     title: 'Kundenbeziehungen', subtitle: 'Customer Relationships', icon: '❤️',
-    placeholder: 'Welche Art von Beziehung erwarten Ihre Kunden?',
-    metrics: [
-      { key: 'retention', label: 'Kundenbindungsrate', unit: '%', min: 0, max: 100, tip: 'Wie viel % der Kunden bleiben pro Jahr (Retention Rate)?' },
-      { key: 'nps',       label: 'NPS',               unit: 'Pkt', min: -100, max: 100, tip: 'Net Promoter Score: -100 (sehr unzufrieden) bis +100 (sehr zufrieden).' }
+    entryPlaceholder: 'Beziehungstyp beschreiben…',
+    entryFields: [
+      { key: 'akquisekosten', label: 'Akquise-Kosten', unit: 'CHF', type: 'number', min: 0, financial: 'cost' },
+      { key: 'retention',     label: 'Retention',      unit: '%',   type: 'number', min: 0, max: 100 },
+      { key: 'clv',           label: 'CLV',            unit: 'CHF', type: 'number', min: 0 }
     ],
     guide: {
-      description: 'Die Arten von Beziehungen, die Ihr Unternehmen mit jedem Kundensegment aufbaut und pflegt.',
-      questions: [
-        'Welche Art von Beziehung erwartet jedes Kundensegment von Ihnen?',
-        'Welche Beziehungen haben Sie bereits aufgebaut?',
-        'Wie kostspielig sind diese Beziehungen für Sie?',
-        'Wie sind sie in Ihr restliches Geschäftsmodell integriert?',
-        'Liegt der Fokus auf Neukundengewinnung, Kundenbindung oder Upselling?',
-        'Wie persönlich oder automatisiert sollen die Beziehungen sein?'
-      ],
-      tip: 'Beziehungstypen: Persönliche Unterstützung, Dedizierter Ansprechpartner, Self-Service, Automatisierte Dienste (Empfehlungen), Communities, Co-Kreation (z.B. Kundenbewertungen, Open Innovation).'
+      description: 'Die Arten von Beziehungen, die Ihr Unternehmen mit jedem Kundensegment aufbaut.',
+      questions: ['Welche Beziehung erwartet jedes Segment?','Wie kostspielig sind diese Beziehungen?','Fokus: Neugewinnung, Bindung oder Upselling?'],
+      tip: 'Typen: Persönliche Unterstützung, Self-Service, Automatisiert, Communities, Co-Kreation.'
     }
   },
   {
     id: 'ch', cssClass: 's-ch',
     title: 'Kanäle', subtitle: 'Channels', icon: '📡',
-    placeholder: 'Wie erreichen Sie Ihre Kunden?\nWelche Vertriebskanäle nutzen Sie?',
-    metrics: [
-      { key: 'efficiency', label: 'Kanal-Effizienz', unit: '%', min: 0, max: 100, tip: 'Wie effizient konvertieren Ihre Kanäle Interessenten zu Kunden?' },
-      { key: 'reach',      label: 'Reichweite',      unit: '%', min: 0, max: 100, tip: 'Wie viel % Ihrer Zielgruppe erreichen Sie über Ihre Kanäle?' }
+    entryPlaceholder: 'Kanal benennen…',
+    entryFields: [
+      { key: 'kosten',    label: 'Kosten/Mt',       unit: 'CHF', type: 'number', min: 0, financial: 'cost' },
+      { key: 'konversion',label: 'Konversionsrate', unit: '%',   type: 'number', min: 0, max: 100 },
+      { key: 'reichweite',label: 'Reichweite',      unit: '%',   type: 'number', min: 0, max: 100 }
     ],
     guide: {
       description: 'Wie Ihr Unternehmen mit den Kundensegmenten kommuniziert und das Wertangebot liefert.',
-      questions: [
-        'Über welche Kanäle möchten Ihre Kundensegmente erreicht werden?',
-        'Wie erreichen Sie Ihre Kunden heute schon?',
-        'Wie sind Ihre Kanäle integriert?',
-        'Welche Kanäle funktionieren am besten? Welche sind kosteneffizientester?',
-        'Wie lassen sich Kundenroutinen in Ihre Kanäle integrieren?',
-        'Nutzen Sie direkte oder indirekte Kanäle (eigene vs. Partner)?'
-      ],
-      tip: 'Kanalphasen: Bekanntheit → Bewertung → Kauf → Lieferung → After-Sales. Typen: Direkt (Eigener Vertrieb, Website) vs. Indirekt (Partner, Handel, App-Stores).'
+      questions: ['Über welche Kanäle möchten Kunden erreicht werden?','Welche Kanäle funktionieren am besten?','Direkt oder indirekt (Partner, Handel)?'],
+      tip: 'Kanalphasen: Bekanntheit → Bewertung → Kauf → Lieferung → After-Sales.'
     }
   },
   {
     id: 'cs', cssClass: 's-cs',
     title: 'Kundensegmente', subtitle: 'Customer Segments', icon: '👥',
-    placeholder: 'Für wen schaffen Sie Wert?\nWer sind Ihre wichtigsten Kunden?',
-    metrics: [
-      { key: 'marketShare',    label: 'Marktanteil',   unit: '%', min: 0, max: 100, tip: 'Welchen Marktanteil haben Sie in Ihrem Zielsegment?' },
-      { key: 'attractiveness', label: 'Attraktivität', unit: '%', min: 0, max: 100, tip: 'Wie attraktiv ist das Segment (Grösse, Wachstum, Zahlungsbereitschaft)?' }
+    entryPlaceholder: 'Kundensegment benennen…',
+    entryFields: [
+      { key: 'umsatz_kunde', label: 'Ø Umsatz/Kunde', unit: 'CHF', type: 'number', min: 0 },
+      { key: 'marktgroesse', label: 'Marktgrösse',    unit: 'CHF', type: 'number', min: 0 },
+      { key: 'marktanteil',  label: 'Marktanteil',    unit: '%',   type: 'number', min: 0, max: 100 }
     ],
     guide: {
-      description: 'Die verschiedenen Gruppen von Personen oder Organisationen, die Sie ansprechen und bedienen möchten.',
-      questions: [
-        'Für wen schafft Ihr Unternehmen Wert?',
-        'Wer sind Ihre wichtigsten Kunden?',
-        'Was sind ihre Bedürfnisse, Verhaltensweisen und Eigenschaften?',
-        'Handelt es sich um Massenmarkt, Nischenmärkte oder segmentierte Märkte?',
-        'Welche Segmente sind am profitabelsten?',
-        'Wie groß ist Ihr adressierbarer Markt (TAM)?',
-        'Welche Kundenprobleme (Pains) und Ziele (Gains) haben sie?'
-      ],
-      tip: 'Typen: Massenmarkt (breite Zielgruppe), Nischenmarkt (spezialisiert), Segmentiert (unterschiedliche Bedürfnisse), Diversifiziert, Mehrseitige Märkte (Plattformen mit verschiedenen Nutzergruppen).'
+      description: 'Die verschiedenen Gruppen von Personen oder Organisationen, die Sie ansprechen.',
+      questions: ['Für wen schafft Ihr Unternehmen Wert?','Was sind ihre Bedürfnisse?','Massenmarkt oder Nische?','Welche Segmente sind am profitabelsten?'],
+      tip: 'Typen: Massenmarkt, Nischenmarkt, Segmentiert, Diversifiziert, Mehrseitige Märkte.'
     }
   },
   {
     id: 'cost', cssClass: 's-cost',
     title: 'Kostenstruktur', subtitle: 'Cost Structure', icon: '💸',
-    placeholder: 'Welche Kosten entstehen bei Ihrem Geschäftsmodell? Welche Ressourcen und Aktivitäten sind am teuersten?',
-    metrics: [
-      { key: 'fixedShare', label: 'Fixkosten-Anteil', unit: '%', min: 0, max: 100, tip: 'Wie viel % der Gesamtkosten sind Fixkosten (Miete, Gehälter etc.)?' },
-      { key: 'margin',     label: 'Bruttomarge',      unit: '%', min: -100, max: 100, tip: 'Bruttomarge = (Umsatz − variable Kosten) / Umsatz × 100.' }
+    entryPlaceholder: 'Kostenposition benennen…',
+    entryFields: [
+      { key: 'betrag', label: 'Betrag/Mt', unit: 'CHF', type: 'number', min: 0, financial: 'cost' },
+      { key: 'typ',    label: 'Typ',       unit: '',    type: 'select', options: ['Fix','Variabel','Einmalig'] },
+      { key: 'anteil', label: 'Anteil',    unit: '%',   type: 'number', min: 0, max: 100 }
     ],
     guide: {
-      description: 'Alle Kosten, die bei der Ausführung Ihres Geschäftsmodells anfallen — von der Ressourcenbereitstellung bis zum Kundendienst.',
-      questions: [
-        'Welche wesentlichen Kosten entstehen in Ihrem Geschäftsmodell?',
-        'Welche Schlüsselressourcen sind am teuersten?',
-        'Welche Schlüsselaktivitäten sind am teuersten?',
-        'Welche Kosten sind fix, welche variabel?',
-        'Profitieren Sie von Skaleneffekten oder Verbundeffekten?',
-        'Ist Ihr Modell kostengetrieben (z.B. Budget Airlines) oder wertgetrieben (z.B. Luxus)?'
-      ],
-      tip: 'Fixkosten (gleichbleibend: Miete, Gehälter) vs. Variablekosten (skalieren mit Volumen: Materialkosten). Skaleneffekte senken Kosten bei steigendem Volumen. Verbundeffekte nutzen geteilte Ressourcen.'
+      description: 'Alle Kosten, die bei der Ausführung Ihres Geschäftsmodells anfallen.',
+      questions: ['Welche wesentlichen Kosten entstehen?','Welche Ressourcen und Aktivitäten sind am teuersten?','Welche Kosten sind fix, welche variabel?'],
+      tip: 'Fixkosten (Miete, Gehälter) vs. Variablekosten (Materialkosten, Provisionen).'
     }
   },
   {
     id: 'rev', cssClass: 's-rev',
     title: 'Einnahmequellen', subtitle: 'Revenue Streams', icon: '💰',
-    placeholder: 'Für welchen Wert zahlen Ihre Kunden? Wie generieren Sie Einnahmen?',
-    metrics: [
-      { key: 'recurring', label: 'Anteil wiederkehrend', unit: '%', min: 0, max: 100, tip: 'Wie viel % des Umsatzes sind wiederkehrend (Abos, Retainer)?' },
-      { key: 'growth',    label: 'Wachstumsrate',        unit: '%', min: -100, max: 200, tip: 'Jährliche Wachstumsrate der Einnahmen (positiv = Wachstum).' }
+    entryPlaceholder: 'Einnahmequelle beschreiben…',
+    entryFields: [
+      { key: 'umsatz',       label: 'Umsatz/Mt',   unit: 'CHF', type: 'number', min: 0, financial: 'revenue' },
+      { key: 'wachstum',     label: 'Wachstum',    unit: '%',   type: 'number', min: -100, max: 200 },
+      { key: 'wiederkehrend',label: 'Wiederkehrend',unit: '%',  type: 'number', min: 0, max: 100 }
     ],
     guide: {
-      description: 'Der Cashflow, den Ihr Unternehmen aus jedem Kundensegment generiert. Jede Einnahmequelle kann unterschiedliche Preismechanismen haben.',
-      questions: [
-        'Für welchen Wert sind Ihre Kunden wirklich bereit zu zahlen?',
-        'Wofür zahlen sie heute schon? Wie bezahlen sie aktuell?',
-        'Wie würden sie es bevorzugen zu bezahlen?',
-        'Wie viel trägt jede Einnahmequelle zum Gesamtumsatz bei?',
-        'Sind Ihre Einnahmen transaktional (einmalig) oder wiederkehrend?',
-        'Was ist Ihre Preisstrategie? (Festpreis, volumenabhängig, Auktion, etc.)'
-      ],
-      tip: 'Erlöstypen: Transaktionserlös (Kauf, Nutzungsgebühr), Wiederkehrend (Abonnement, Leasing, Lizenz). Preismechanismen: Festpreis, Verhandlung, Auktion, marktabhängig, volumenabhängig.'
+      description: 'Der Cashflow, den Ihr Unternehmen aus jedem Kundensegment generiert.',
+      questions: ['Wofür zahlen Kunden?','Wie bezahlen sie aktuell?','Wie viel trägt jede Quelle zum Gesamtumsatz bei?','Transaktional oder wiederkehrend?'],
+      tip: 'Erlöstypen: Transaktionserlös (Kauf), Wiederkehrend (Abo, Leasing, Lizenz).'
     }
   }
 ];
@@ -1133,76 +701,152 @@ const SECTIONS = [
 // =============================================================================
 // STATE
 // =============================================================================
-let evalOpen = false;
+let entries = {};        // { sectionId: [{id, text, metrics, expanded}] }
+let evalOpen  = false;
+let bcOpen    = false;
 let saveTimer = null;
 let completionShown = false;
+const STORAGE_KEY = 'bmc_v4';
+
+// =============================================================================
+// UTILS
+// =============================================================================
+function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+
+function fmt(n) {
+  if (n === null || n === undefined || isNaN(n)) return '0';
+  return Math.round(n).toLocaleString('de-CH');
+}
+
+function escapeHtml(t) {
+  return (t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
+}
+
+function escapeAttr(t) {
+  return (t||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+// =============================================================================
+// ENTRY MANAGEMENT
+// =============================================================================
+function getEntries(sid) {
+  if (!entries[sid]) entries[sid] = [];
+  return entries[sid];
+}
+
+function addEntry(sid) {
+  const entry = { id: uid(), text: '', metrics: { erfolgsbeitrag: 50 }, expanded: true };
+  getEntries(sid).push(entry);
+  renderEntries(sid);
+  onEntryChange(sid);
+  setTimeout(() => {
+    const inp = document.getElementById('et-' + entry.id);
+    if (inp) inp.focus();
+  }, 50);
+}
+
+function deleteEntry(sid, eid) {
+  entries[sid] = getEntries(sid).filter(e => e.id !== eid);
+  renderEntries(sid);
+  onEntryChange(sid);
+}
+
+function toggleEntryExpand(sid, eid) {
+  const entry = getEntries(sid).find(e => e.id === eid);
+  if (entry) entry.expanded = !entry.expanded;
+  renderEntries(sid);
+}
+
+function updateEntryText(sid, eid, val) {
+  const entry = getEntries(sid).find(e => e.id === eid);
+  if (entry) entry.text = val;
+  onEntryChange(sid);
+}
+
+function updateEntryMetric(sid, eid, key, val) {
+  const entry = getEntries(sid).find(e => e.id === eid);
+  if (!entry) return;
+  entry.metrics[key] = val === '' ? '' : (isNaN(parseFloat(val)) ? val : parseFloat(val));
+  if (key === 'erfolgsbeitrag') {
+    const sv = document.getElementById('esv-' + eid);
+    if (sv) sv.textContent = Math.round(val) + '%';
+  }
+  onEntryChange(sid);
+}
+
+function onEntryChange(sid) {
+  updateDot(sid);
+  updateEntryCount(sid);
+  updateHeaderScore();
+  scheduleAutoSave();
+  if (evalOpen) renderEval();
+  if (bcOpen) renderBusinessCase();
+  checkCompletion();
+}
 
 // =============================================================================
 // SCORING
 // =============================================================================
-function wordCount(text) {
-  return text.trim().split(/\s+/).filter(w => w.length > 0).length;
-}
-
-function metricsFilled(id) {
-  const s = SECTIONS.find(x => x.id === id);
-  if (!s || !s.metrics) return { filled: 0, total: 0 };
-  const total = s.metrics.length;
-  const filled = s.metrics.filter(m => {
-    const el = document.getElementById(`mx-${id}-${m.key}`);
-    return el && el.value !== '';
-  }).length;
-  return { filled, total };
-}
-
 function scoreSection(id) {
-  const el = document.getElementById('ta-' + id);
-  if (!el) return 0;
-  const content = el.value.trim();
-  // Text score (0–90)
-  let textScore = 0;
-  if (content) {
-    const words = wordCount(content);
-    if (words < 3)  textScore = 14;
-    else if (words < 10) textScore = 33;
-    else if (words < 25) textScore = 52;
-    else if (words < 50) textScore = 72;
-    else textScore = 90;
+  const sEntries = getEntries(id);
+  if (sEntries.length === 0) return 0;
+
+  // Base: 15 per entry, max 60
+  let score = Math.min(60, sEntries.length * 15);
+
+  // Text bonus: up to 20
+  const textFilled = sEntries.filter(e => (e.text||'').trim().length > 2).length;
+  score += Math.min(20, textFilled * 7);
+
+  // Metrics bonus: up to 20
+  const s = SECTIONS.find(x => x.id === id);
+  const fields = s.entryFields || [];
+  if (fields.length > 0) {
+    let filled = 0, total = 0;
+    sEntries.forEach(e => {
+      fields.forEach(f => {
+        total++;
+        if (e.metrics[f.key] !== undefined && e.metrics[f.key] !== '') filled++;
+      });
+    });
+    score += Math.round((filled / total) * 20);
   }
-  // Metric bonus: up to 10 points for filling all metrics
-  const { filled, total } = metricsFilled(id);
-  const metricBonus = total > 0 ? Math.round((filled / total) * 10) : 0;
-  return Math.min(100, textScore + metricBonus);
+
+  return Math.min(100, score);
 }
 
-function scoreColor(score) {
-  if (score === 0)  return '#D1D5DB';
-  if (score < 35)   return '#EF4444';
-  if (score < 55)   return '#F59E0B';
-  if (score < 75)   return '#84CC16';
+function scoreColor(s) {
+  if (s === 0)  return '#D1D5DB';
+  if (s < 35)   return '#EF4444';
+  if (s < 55)   return '#F59E0B';
+  if (s < 75)   return '#84CC16';
   return '#10B981';
 }
 
-function scoreLabel(score) {
-  if (score === 0)  return { text: 'Leer',             color: '#9CA3AF' };
-  if (score < 35)   return { text: 'Sehr knapp',       color: '#EF4444' };
-  if (score < 55)   return { text: 'Begonnen',         color: '#F59E0B' };
-  if (score < 75)   return { text: 'Ausreichend',      color: '#84CC16' };
-  return              { text: 'Gut ausgearbeitet', color: '#10B981' };
+function scoreLabel(s) {
+  if (s === 0)  return { text:'Leer',             color:'#9CA3AF' };
+  if (s < 35)   return { text:'Sehr knapp',        color:'#EF4444' };
+  if (s < 55)   return { text:'Begonnen',          color:'#F59E0B' };
+  if (s < 75)   return { text:'Ausreichend',       color:'#84CC16' };
+  return          { text:'Gut ausgearbeitet', color:'#10B981' };
 }
 
 function overallScore() {
   const scores = SECTIONS.map(s => scoreSection(s.id));
-  return Math.round(scores.reduce((a, b) => a + b, 0) / scores.length);
+  return Math.round(scores.reduce((a,b) => a+b, 0) / scores.length);
 }
 
-function overallLabel(score) {
-  if (score === 0)  return 'Noch nicht begonnen';
-  if (score < 20)   return 'Gerade gestartet';
-  if (score < 40)   return 'In Entwicklung';
-  if (score < 60)   return 'Auf gutem Weg';
-  if (score < 80)   return 'Gut ausgearbeitet';
+function overallLabel(s) {
+  if (s === 0)  return 'Noch nicht begonnen';
+  if (s < 20)   return 'Gerade gestartet';
+  if (s < 40)   return 'In Entwicklung';
+  if (s < 60)   return 'Auf gutem Weg';
+  if (s < 80)   return 'Gut ausgearbeitet';
   return 'Sehr vollständig';
+}
+
+function filledCount() {
+  return SECTIONS.filter(s => getEntries(s.id).length > 0).length;
 }
 
 // =============================================================================
@@ -1211,7 +855,6 @@ function overallLabel(score) {
 function renderGrid() {
   const grid = document.getElementById('bmc-grid');
   grid.innerHTML = '';
-
   SECTIONS.forEach(s => {
     const el = document.createElement('div');
     el.className = `section ${s.cssClass}`;
@@ -1229,91 +872,99 @@ function renderGrid() {
           <button class="guide-btn" onclick="openGuide('${s.id}')" title="Leitfragen & Tipps">?</button>
         </div>
       </div>
-      <div class="section-body">
-        <textarea
-          id="ta-${s.id}"
-          placeholder="${s.placeholder}"
-          spellcheck="true"
-          oninput="onInput('${s.id}')"
-        ></textarea>
+      <div class="section-entries" id="entries-${s.id}">
+        <button class="add-entry-btn" onclick="addEntry('${s.id}')">+ Eintrag hinzufügen</button>
       </div>
-      ${s.metrics && s.metrics.length ? `
-      <div class="metrics-row">
-        ${s.metrics.map(m => `
-          <div class="metric-item">
-            <span class="metric-label" title="${m.tip || ''}">${m.label}</span>
-            <input type="number" class="metric-input"
-              id="mx-${s.id}-${m.key}"
-              min="${m.min}" max="${m.max}"
-              step="${m.step || 1}"
-              placeholder="–"
-              oninput="onMetricInput('${s.id}')">
-            <span class="metric-unit">${m.unit}</span>
-          </div>
-        `).join('')}
-      </div>
-      ` : ''}
       <div class="section-footer">
-        <span class="word-count" id="wc-${s.id}">0 Wörter</span>
-      </div>
-    `;
+        <span class="entry-count" id="ec-${s.id}">0 Einträge</span>
+      </div>`;
     grid.appendChild(el);
   });
 }
 
-// =============================================================================
-// INPUT HANDLER
-// =============================================================================
-function onInput(id) {
-  updateDot(id);
-  updateWordCount(id);
-  updateHeaderScore();
-  scheduleAutoSave();
-  if (evalOpen) renderEval();
-  checkCompletion();
+function renderEntries(sid) {
+  const container = document.getElementById('entries-' + sid);
+  if (!container) return;
+  const s = SECTIONS.find(x => x.id === sid);
+  const sEntries = getEntries(sid);
+
+  container.innerHTML = sEntries.map(e => `
+    <div class="entry-card ${e.expanded ? 'expanded' : ''}" id="ecard-${e.id}">
+      <div class="entry-header" onclick="toggleEntryExpand('${sid}','${e.id}')">
+        <span class="entry-toggle">▶</span>
+        <input type="text" class="entry-text-input"
+          id="et-${e.id}"
+          value="${escapeAttr(e.text)}"
+          placeholder="${escapeAttr(s.entryPlaceholder||'Bezeichnung…')}"
+          onclick="event.stopPropagation()"
+          oninput="updateEntryText('${sid}','${e.id}',this.value)">
+        <button class="entry-delete-btn"
+          onclick="event.stopPropagation();deleteEntry('${sid}','${e.id}')"
+          title="Löschen">×</button>
+      </div>
+      <div class="entry-body">
+        <div class="entry-fields-grid">
+          ${(s.entryFields||[]).map(f => `
+            <div class="entry-field">
+              <label>${f.label}</label>
+              ${f.type === 'select'
+                ? `<select onchange="updateEntryMetric('${sid}','${e.id}','${f.key}',this.value)">
+                     ${(f.options||[]).map(opt => `<option value="${opt}" ${e.metrics[f.key]===opt?'selected':''}>${opt}</option>`).join('')}
+                   </select>`
+                : `<input type="number"
+                     value="${e.metrics[f.key]!==undefined && e.metrics[f.key]!=='' ? e.metrics[f.key] : ''}"
+                     ${f.min!==undefined?`min="${f.min}"`:''}
+                     ${f.max!==undefined?`max="${f.max}"`:''}
+                     placeholder="–"
+                     oninput="updateEntryMetric('${sid}','${e.id}','${f.key}',this.value)">`
+              }
+              ${f.unit ? `<span class="unit">${f.unit}</span>` : ''}
+            </div>
+          `).join('')}
+        </div>
+        <div class="entry-beitrag">
+          <label>Erfolgsbeitrag</label>
+          <input type="range" min="0" max="100" step="5"
+            value="${e.metrics.erfolgsbeitrag !== undefined ? e.metrics.erfolgsbeitrag : 50}"
+            oninput="updateEntryMetric('${sid}','${e.id}','erfolgsbeitrag',parseInt(this.value))">
+          <span class="slider-val" id="esv-${e.id}">${e.metrics.erfolgsbeitrag !== undefined ? Math.round(e.metrics.erfolgsbeitrag) : 50}%</span>
+        </div>
+      </div>
+    </div>
+  `).join('') + `<button class="add-entry-btn" onclick="addEntry('${sid}')">+ Eintrag hinzufügen</button>`;
 }
 
-function onMetricInput(id) {
-  updateDot(id);
-  updateHeaderScore();
-  scheduleAutoSave();
-  if (evalOpen) renderEval();
-  checkCompletion();
-}
-
+// =============================================================================
+// UPDATE UI
+// =============================================================================
 function updateDot(id) {
-  const score = scoreSection(id);
   const dot = document.getElementById('dot-' + id);
-  if (dot) dot.style.background = scoreColor(score);
+  if (dot) dot.style.background = scoreColor(scoreSection(id));
 }
 
-function updateWordCount(id) {
-  const el = document.getElementById('ta-' + id);
-  const wc = document.getElementById('wc-' + id);
-  if (!el || !wc) return;
-  const words = wordCount(el.value);
-  wc.textContent = words === 1 ? '1 Wort' : `${words} Wörter`;
-  wc.style.color = words < 10 ? '#D1D5DB' : '#9CA3AF';
+function updateEntryCount(id) {
+  const ec = document.getElementById('ec-' + id);
+  if (!ec) return;
+  const n = getEntries(id).length;
+  ec.textContent = n === 0 ? '0 Einträge' : n === 1 ? '1 Eintrag' : `${n} Einträge`;
+  ec.style.color = n < 1 ? '#D1D5DB' : '#9CA3AF';
 }
 
 function updateHeaderScore() {
   const score = overallScore();
   const bar = document.getElementById('header-score-bar');
   const val = document.getElementById('header-score-value');
-  if (bar) bar.style.width = score + '%';
-  if (bar) bar.style.background = scoreColor(score);
-  if (val) val.textContent = score + '%';
-  if (val) val.style.color = scoreColor(score);
+  if (bar) { bar.style.width = score + '%'; bar.style.background = scoreColor(score); }
+  if (val) { val.textContent = score + '%'; val.style.color = scoreColor(score); }
 }
 
 function checkCompletion() {
   if (completionShown) return;
-  const score = overallScore();
-  if (score >= 90) {
+  if (overallScore() >= 90) {
     completionShown = true;
-    const banner = document.getElementById('completion-banner');
-    banner.classList.add('show');
-    setTimeout(() => banner.classList.remove('show'), 5000);
+    const b = document.getElementById('completion-banner');
+    b.classList.add('show');
+    setTimeout(() => b.classList.remove('show'), 5000);
   }
 }
 
@@ -1322,10 +973,8 @@ function checkCompletion() {
 // =============================================================================
 function toggleEval() {
   evalOpen = !evalOpen;
-  const sidebar = document.getElementById('eval-sidebar');
-  const btn = document.getElementById('eval-btn');
-  sidebar.classList.toggle('open', evalOpen);
-  btn.classList.toggle('active', evalOpen);
+  document.getElementById('eval-sidebar').classList.toggle('open', evalOpen);
+  document.getElementById('eval-btn').classList.toggle('active', evalOpen);
   if (evalOpen) renderEval();
 }
 
@@ -1333,37 +982,28 @@ function renderEval() {
   const score = overallScore();
   const color = scoreColor(score);
   const lbl = scoreLabel(score);
-  const recs = getRecommendations();
-
-  // SVG donut
-  const r = 30;
-  const circ = 2 * Math.PI * r;
+  const r = 30, circ = 2 * Math.PI * r;
   const offset = circ - (score / 100) * circ;
+  const recs = getEvalRecommendations();
 
-  const content = document.getElementById('eval-content');
-  content.innerHTML = `
+  document.getElementById('eval-content').innerHTML = `
     <div class="eval-header">
       <h2>Canvas-Bewertung</h2>
       <p>Echtzeit-Analyse Ihres Geschäftsmodells</p>
     </div>
-
     <div class="score-wrapper">
       <div class="score-donut">
         <svg width="80" height="80" viewBox="0 0 80 80">
           <circle class="track" cx="40" cy="40" r="${r}"/>
           <circle class="fill" cx="40" cy="40" r="${r}"
-            stroke="${color}"
-            stroke-dasharray="${circ.toFixed(2)}"
-            stroke-dashoffset="${offset.toFixed(2)}"/>
+            stroke="${color}" stroke-dasharray="${circ.toFixed(2)}" stroke-dashoffset="${offset.toFixed(2)}"/>
         </svg>
-        <div class="inner">
-          <div class="score-pct">${score}<span>%</span></div>
-        </div>
+        <div class="inner"><div class="score-pct">${score}<span>%</span></div></div>
       </div>
       <div class="score-info">
         <h3>${overallLabel(score)}</h3>
-        <p>${filledCount()} von ${SECTIONS.length} Bereichen ausgefüllt</p>
-        <span class="score-badge" style="background: ${color}22; color: ${color};">${lbl.text}</span>
+        <p>${filledCount()} von ${SECTIONS.length} Bereichen</p>
+        <span class="score-badge" style="background:${color}22;color:${color};">${lbl.text}</span>
       </div>
     </div>
 
@@ -1372,117 +1012,59 @@ function renderEval() {
     ${SECTIONS.map(s => {
       const sc = scoreSection(s.id);
       const c = scoreColor(sc);
-      const l = scoreLabel(sc);
+      const sEntries = getEntries(s.id);
+      const chips = [];
+      if (s.entryFields) {
+        s.entryFields.filter(f => f.financial || ['wichtigkeit','differenzierung','retention','marktanteil'].includes(f.key)).forEach(f => {
+          const nums = sEntries.map(e => parseFloat(e.metrics[f.key])).filter(v => !isNaN(v));
+          if (nums.length > 0) {
+            const val = f.financial === 'cost' || f.financial === 'revenue'
+              ? 'CHF ' + fmt(nums.reduce((a,b)=>a+b,0))
+              : Math.round(nums.reduce((a,b)=>a+b,0)/nums.length) + f.unit;
+            chips.push(`<span class="eval-metric-chip">${f.label}: ${val}</span>`);
+          }
+        });
+      }
       return `
         <div class="eval-item" onclick="focusSection('${s.id}')" title="Zu '${s.title}' springen">
           <span class="eval-item-icon">${s.icon}</span>
           <div class="eval-item-body">
-            <div class="eval-item-name">${s.title}</div>
-            <div class="eval-item-bar">
-              <div class="eval-item-bar-fill" style="width: ${sc}%; background: ${c};"></div>
-            </div>
-            ${s.metrics ? (() => {
-              const chips = s.metrics.map(m => {
-                const mel = document.getElementById(`mx-${s.id}-${m.key}`);
-                return mel && mel.value !== '' ? `<span class="eval-metric-chip">${m.label}: <strong>${mel.value}${m.unit}</strong></span>` : '';
-              }).filter(Boolean).join('');
-              return chips ? `<div class="eval-metrics">${chips}</div>` : '';
-            })() : ''}
+            <div class="eval-item-name">${s.title} ${sEntries.length > 0 ? `<span style="color:var(--gray-400);font-weight:400;">(${sEntries.length})</span>` : ''}</div>
+            <div class="eval-item-bar"><div class="eval-item-bar-fill" style="width:${sc}%;background:${c};"></div></div>
+            ${chips.length > 0 ? `<div class="eval-metrics">${chips.join('')}</div>` : ''}
           </div>
-          <span class="eval-item-pct" style="color: ${c};">${sc}%</span>
-        </div>
-      `;
+          <span class="eval-item-pct" style="color:${c};">${sc}%</span>
+        </div>`;
     }).join('')}
 
-    <p class="eval-section-label" style="margin-top: 16px;">Empfehlungen</p>
+    <p class="eval-section-label" style="margin-top:16px;">Empfehlungen</p>
     <div class="recs-list">
       ${recs.length > 0
-        ? recs.map(r => `
-          <div class="rec-card">
-            <span class="rec-icon">${r.icon}</span>
-            <div class="rec-body">
-              <strong>${r.title}</strong>
-              ${r.text}
-            </div>
-          </div>
-        `).join('')
-        : `<div style="text-align:center; padding: 16px; color: var(--gray-400); font-size: 12px;">🎉 Exzellent ausgearbeitet!</div>`
+        ? recs.map(r => `<div class="rec-card"><span class="rec-icon">${r.icon}</span><div class="rec-body"><strong>${r.title}</strong>${r.text}</div></div>`).join('')
+        : `<div style="text-align:center;padding:16px;color:var(--gray-400);font-size:12px;">🎉 Exzellent ausgearbeitet!</div>`
       }
     </div>
-
-    <div class="eval-tip">
-      💡 <strong>Tipp:</strong> Klicken Sie auf einen Bereich, um direkt dorthin zu springen. Das <strong>?</strong> öffnet Leitfragen und Tipps.
-    </div>
+    <div class="eval-tip">💡 <strong>Tipp:</strong> Klicken Sie auf einen Bereich, um direkt dorthin zu springen. <strong>?</strong> öffnet Leitfragen.</div>
   `;
 }
 
-function filledCount() {
-  return SECTIONS.filter(s => scoreSection(s.id) > 0).length;
-}
-
-function getRecommendations() {
+function getEvalRecommendations() {
   const recs = [];
-  const empty = SECTIONS.filter(s => scoreSection(s.id) === 0);
-
-  if (empty.length > 0) {
-    recs.push({
-      icon: '⚠️',
-      title: 'Fehlende Bereiche',
-      text: `${empty.length} Bereich${empty.length > 1 ? 'e sind' : ' ist'} noch leer: ${empty.slice(0, 3).map(s => s.title).join(', ')}${empty.length > 3 ? ' …' : ''}`
-    });
-  }
-
-  if (scoreSection('vp') < 55 || scoreSection('cs') < 55) {
-    recs.push({
-      icon: '🎯',
-      title: 'Kernelemente stärken',
-      text: 'Wertangebot und Kundensegmente sind das Fundament. Arbeiten Sie diese besonders präzise und detailliert aus.'
-    });
-  }
-
-  if (scoreSection('rev') < 40 || scoreSection('cost') < 40) {
-    recs.push({
-      icon: '💰',
-      title: 'Finanzmodell ausarbeiten',
-      text: 'Definieren Sie konkrete Einnahmequellen und analysieren Sie Ihre Kostenstruktur genau für ein tragfähiges Modell.'
-    });
-  }
-
-  const infraScore = (scoreSection('kp') + scoreSection('ka') + scoreSection('kr')) / 3;
-  if (infraScore < 40) {
-    recs.push({
-      icon: '🏗️',
-      title: 'Infrastruktur definieren',
-      text: 'Partner, Schlüsselaktivitäten und Ressourcen beschreiben, wie Sie Ihr Wertversprechen operativ umsetzen.'
-    });
-  }
-
-  const custScore = (scoreSection('cr') + scoreSection('ch')) / 2;
-  if (custScore < 40) {
-    recs.push({
-      icon: '📡',
-      title: 'Kundenzugang klären',
-      text: 'Wie erreichen Sie Ihre Kunden und wie sieht die Beziehung zu ihnen aus? Kanäle und Beziehungen definieren.'
-    });
-  }
-
-  const avg = overallScore();
-  if (avg >= 60) {
-    recs.push({
-      icon: '🔄',
-      title: 'Konsistenz prüfen',
-      text: 'Prüfen Sie, ob alle neun Bausteine konsistent zusammenpassen und sich gegenseitig stützen.'
-    });
-  }
-
+  const empty = SECTIONS.filter(s => getEntries(s.id).length === 0);
+  if (empty.length > 0) recs.push({ icon:'⚠️', title:'Fehlende Bereiche', text:`${empty.length} Bereich${empty.length>1?'e sind':' ist'} leer: ${empty.slice(0,3).map(s=>s.title).join(', ')}${empty.length>3?' …':''}` });
+  if (getEntries('rev').length === 0) recs.push({ icon:'💰', title:'Einnahmequellen fehlen', text:'Definieren Sie mindestens eine Einnahmequelle mit CHF-Betrag für die ROI-Berechnung.' });
+  const diffAvg = metricAvg('vp','differenzierung');
+  if (diffAvg !== null && diffAvg < 50) recs.push({ icon:'💎', title:'Differenzierung stärken', text:'Arbeiten Sie klarer heraus, warum Kunden Sie wählen und nicht die Konkurrenz.' });
+  const infraScore = (scoreSection('kp')+scoreSection('ka')+scoreSection('kr'))/3;
+  if (infraScore < 40) recs.push({ icon:'🏗️', title:'Infrastruktur ausarbeiten', text:'Partner, Aktivitäten und Ressourcen beschreiben, wie Sie Ihren Wert operativ liefern.' });
+  if (overallScore() >= 60) recs.push({ icon:'🔄', title:'Konsistenz prüfen', text:'Prüfen Sie, ob alle Bausteine konsistent zusammenpassen und sich gegenseitig stützen.' });
   return recs.slice(0, 4);
 }
 
 function focusSection(id) {
-  const el = document.getElementById('ta-' + id);
-  if (!el) return;
-  el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  setTimeout(() => el.focus(), 300);
+  if (bcOpen) toggleBC();
+  const el = document.getElementById('section-' + id);
+  if (el) { el.scrollIntoView({ behavior:'smooth', block:'center' }); }
 }
 
 // =============================================================================
@@ -1491,69 +1073,329 @@ function focusSection(id) {
 function openGuide(id) {
   const s = SECTIONS.find(x => x.id === id);
   if (!s) return;
-
-  const ta = document.getElementById('ta-' + id);
-  const currentText = ta ? ta.value.trim() : '';
-  const score = scoreSection(id);
-  const lbl = scoreLabel(score);
-
+  const sc = scoreSection(id);
+  const lbl = scoreLabel(sc);
+  const sEntries = getEntries(id);
   document.getElementById('modal').innerHTML = `
     <div class="modal-head">
       <span class="modal-head-icon">${s.icon}</span>
       <div class="modal-head-text">
         <h2>${s.title}</h2>
-        <p>${s.subtitle} &nbsp;·&nbsp; <span style="color:${lbl.color}; font-weight:600;">${lbl.text}</span></p>
+        <p>${s.subtitle} &nbsp;·&nbsp; <span style="color:${lbl.color};font-weight:600;">${lbl.text}</span></p>
       </div>
       <button class="modal-close" onclick="closeModal()">×</button>
     </div>
     <div class="modal-body">
       <p class="modal-desc">${s.guide.description}</p>
-
-      ${currentText ? `
-        <div class="modal-current-label">Ihr aktueller Inhalt</div>
-        <div class="modal-current">${escapeHtml(currentText)}</div>
+      ${sEntries.length > 0 ? `
+        <div class="modal-section">
+          <div class="modal-section-title">Ihre Einträge (${sEntries.length})</div>
+          <ul style="list-style:none;padding:0;">
+            ${sEntries.map(e => `<li style="font-size:12px;color:var(--gray-600);padding:4px 0;border-bottom:1px solid var(--gray-100);">${escapeHtml(e.text||'–')}</li>`).join('')}
+          </ul>
+        </div>
       ` : ''}
-
       <div class="modal-section">
         <div class="modal-section-title">Leitfragen</div>
         <ul class="question-list">
-          ${s.guide.questions.map(q => `
-            <li>
-              <span class="question-arrow">→</span>
-              <span>${q}</span>
-            </li>
-          `).join('')}
+          ${s.guide.questions.map(q => `<li><span class="question-arrow">→</span><span>${q}</span></li>`).join('')}
         </ul>
       </div>
-
-      <div class="modal-tip">
-        <strong>💡 Praxis-Tipp:</strong> ${s.guide.tip}
-      </div>
-    </div>
-  `;
-
+      <div class="modal-tip"><strong>💡 Praxis-Tipp:</strong> ${s.guide.tip}</div>
+    </div>`;
   document.getElementById('modal-overlay').classList.add('open');
 }
 
 function closeModal(e) {
-  if (!e || e.target === document.getElementById('modal-overlay')) {
+  if (!e || e.target === document.getElementById('modal-overlay'))
     document.getElementById('modal-overlay').classList.remove('open');
-  }
-}
-
-function escapeHtml(text) {
-  return text
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/\n/g, '<br>');
 }
 
 // =============================================================================
-// PERSIST (localStorage)
+// BUSINESS CASE
 // =============================================================================
-const STORAGE_KEY = 'bmc_v2';
+function toggleBC() {
+  bcOpen = !bcOpen;
+  const cv = document.getElementById('canvas-view');
+  const bv = document.getElementById('bc-view');
+  const btn = document.getElementById('bc-btn');
+  cv.style.display = bcOpen ? 'none' : 'flex';
+  bv.classList.toggle('open', bcOpen);
+  btn.classList.toggle('active', bcOpen);
+  if (bcOpen) renderBusinessCase();
+}
 
+function metricVals(sid, key) {
+  return getEntries(sid).map(e => e.metrics[key]).filter(v => v !== '' && v !== undefined && !isNaN(parseFloat(v))).map(parseFloat);
+}
+
+function metricSum(sid, key) { return metricVals(sid, key).reduce((a,b) => a+b, 0); }
+function metricAvg(sid, key) { const v = metricVals(sid, key); return v.length > 0 ? v.reduce((a,b)=>a+b,0)/v.length : null; }
+
+function getFinancials() {
+  const costBreakdown = {}, revBreakdown = {};
+  SECTIONS.forEach(s => {
+    (s.entryFields||[]).forEach(f => {
+      if (!f.financial) return;
+      const sum = metricSum(s.id, f.key);
+      if (sum <= 0) return;
+      if (f.financial === 'cost') costBreakdown[s.title] = (costBreakdown[s.title]||0) + sum;
+      if (f.financial === 'revenue') revBreakdown[s.title] = (revBreakdown[s.title]||0) + sum;
+    });
+  });
+  const totalCosts = Object.values(costBreakdown).reduce((a,b)=>a+b,0);
+  const totalRevenue = Object.values(revBreakdown).reduce((a,b)=>a+b,0);
+  const monthlyProfit = totalRevenue - totalCosts;
+  const roi = totalCosts > 0 ? (monthlyProfit / totalCosts * 100) : null;
+  return { costBreakdown, revBreakdown, totalCosts, totalRevenue, monthlyProfit, annualProfit: monthlyProfit*12, roi };
+}
+
+function calcSuccessScore() {
+  let score = 0;
+  const diff = metricAvg('vp','differenzierung'); score += diff !== null ? (diff/100)*20 : 0;
+  const ms = metricAvg('cs','marktanteil'); score += ms !== null ? (Math.min(ms,30)/30)*10 : 0;
+  const mg = metricSum('cs','marktgroesse'); score += mg > 0 ? 10 : 0;
+  const fin = getFinancials();
+  if (fin.totalRevenue > 0 && fin.totalCosts > 0) {
+    if (fin.roi > 50) score += 25;
+    else if (fin.roi > 20) score += 20;
+    else if (fin.roi > 0) score += 14;
+    else if (fin.roi > -20) score += 6;
+  } else if (fin.totalRevenue > 0) score += 8;
+  const ret = metricAvg('cr','retention'); score += ret !== null ? (ret/100)*15 : 0;
+  score += (overallScore()/100)*20;
+  return Math.min(100, Math.round(score));
+}
+
+function getChancenRisiken() {
+  const chancen = [], risiken = [];
+  const diff = metricAvg('vp','differenzierung');
+  if (diff !== null && diff >= 70) chancen.push({ title:'Starke Differenzierung', text:`${Math.round(diff)}% – Ihr Angebot hebt sich klar vom Wettbewerb ab.` });
+  const ret = metricAvg('cr','retention');
+  if (ret !== null && ret >= 75) chancen.push({ title:'Hohe Kundenbindung', text:`${Math.round(ret)}% Retention sichert stabile, planbare Einnahmen.` });
+  const recur = metricAvg('rev','wiederkehrend');
+  if (recur !== null && recur >= 60) chancen.push({ title:'Starker Wiederholungsumsatz', text:`${Math.round(recur)}% wiederkehrender Anteil schafft Planungssicherheit.` });
+  const growth = metricAvg('rev','wachstum');
+  if (growth !== null && growth >= 20) chancen.push({ title:'Starkes Wachstum', text:`${Math.round(growth)}% Wachstumsrate zeigt gutes Skalierungspotenzial.` });
+  const auto = metricAvg('ka','automatisierbar');
+  if (auto !== null && auto >= 50) chancen.push({ title:'Automatisierungspotenzial', text:`${Math.round(auto)}% der Aktivitäten sind automatisierbar – Effizienzgewinn möglich.` });
+
+  const dep = metricAvg('kp','abhaengigkeit');
+  if (dep !== null && dep >= 70) risiken.push({ title:'Hohe Partnerabhängigkeit', text:`${Math.round(dep)}% Abhängigkeit – erhebliches Klumpenrisiko bei Ausfall eines Partners.` });
+  if (ret !== null && ret < 50) risiken.push({ title:'Schwache Kundenbindung', text:`${Math.round(ret)}% Retention bedeutet hohen Aufwand für Neukundengewinnung.` });
+  const fin = getFinancials();
+  if (fin.roi !== null && fin.roi < 0) risiken.push({ title:'Negative Rentabilität', text:`ROI von ${Math.round(fin.roi)}%: Die Kosten übersteigen aktuell die Einnahmen.` });
+  const costEntries = getEntries('cost');
+  const fixedBetrag = costEntries.filter(e => e.metrics.typ === 'Fix').reduce((s,e) => s+(parseFloat(e.metrics.betrag)||0), 0);
+  const totalBetrag = metricSum('cost','betrag');
+  if (totalBetrag > 0 && fixedBetrag/totalBetrag > 0.7) risiken.push({ title:'Hohe Fixkostenlast', text:`Über 70% der Kosten sind fix – bei Umsatzeinbrüchen fehlt Flexibilität.` });
+  if (getEntries('rev').length === 0) risiken.push({ title:'Keine Einnahmequellen', text:'Noch keine Einnahmequellen definiert – ROI kann nicht berechnet werden.' });
+  if (getEntries('vp').length === 0) risiken.push({ title:'Kein Wertangebot', text:'Das Herzstück des Geschäftsmodells fehlt noch vollständig.' });
+
+  return { chancen: chancen.slice(0,5), risiken: risiken.slice(0,5) };
+}
+
+function getCriticalPoints() {
+  const pts = [];
+  const empty = SECTIONS.filter(s => getEntries(s.id).length === 0);
+  if (empty.length > 0) pts.push({ level:'high', icon:'⚠️', title:'Unvollständige Bereiche', text:`${empty.length} Bereiche noch leer: ${empty.map(s=>s.title).join(', ')}` });
+  const fin = getFinancials();
+  if (fin.totalRevenue === 0 && fin.totalCosts === 0) pts.push({ level:'high', icon:'💶', title:'Keine Finanzdaten', text:'Noch keine CHF-Werte erfasst. ROI und Break-even können nicht berechnet werden.' });
+  else if (fin.totalRevenue === 0) pts.push({ level:'high', icon:'💶', title:'Keine Einnahmen in CHF', text:'Ohne CHF-Werte bei Einnahmequellen ist die Wirtschaftlichkeit unklar.' });
+  const dep = metricAvg('kp','abhaengigkeit');
+  if (dep !== null && dep > 80) pts.push({ level:'high', icon:'🔗', title:'Kritische Partnerabhängigkeit', text:`Ø ${Math.round(dep)}% Abhängigkeit ist sehr hoch – Alternativen definieren.` });
+  if (getEntries('cs').length === 0) pts.push({ level:'high', icon:'👥', title:'Keine Zielkunden', text:'Ohne definierte Segmente fehlt die Marktausrichtung des Modells.' });
+  const diff = metricAvg('vp','differenzierung');
+  if (diff !== null && diff < 40) pts.push({ level:'medium', icon:'💎', title:'Schwache Differenzierung', text:`${Math.round(diff)}% – Ihr Angebot ist leicht durch Wettbewerb ersetzbar.` });
+  if (getEntries('kp').length > 0 && getEntries('kr').length === 0) pts.push({ level:'medium', icon:'🏗️', title:'Ressourcen nicht dokumentiert', text:'Schlüsselressourcen fehlen – unklar, womit die Aktivitäten umgesetzt werden.' });
+  return pts.slice(0,6);
+}
+
+function getBCRecs(successScore, fin) {
+  const recs = [];
+  if (fin.totalRevenue === 0) recs.push({ level:'high', icon:'💰', title:'Einnahmen in CHF erfassen', text:'Tragen Sie bei Einnahmequellen den monatlichen Umsatz in CHF ein – dies ermöglicht die ROI-Berechnung.' });
+  if (fin.roi !== null && fin.roi < 15) recs.push({ level:'high', icon:'📉', title:'Rentabilität verbessern', text:`ROI ${fin.roi !== null ? Math.round(fin.roi)+'%' : 'unklar'}. Prüfen Sie Kosteneinsparungen oder Preisanpassungen.` });
+  if (metricAvg('vp','differenzierung') === null || metricAvg('vp','differenzierung') < 60) recs.push({ level:'high', icon:'💎', title:'Differenzierung schärfen', text:'Definieren Sie klar, warum Kunden Sie und nicht Wettbewerber wählen. Mindestens 3 Wertangebote ausarbeiten.' });
+  if (metricAvg('kp','abhaengigkeit') !== null && metricAvg('kp','abhaengigkeit') > 60) recs.push({ level:'medium', icon:'🔗', title:'Partnerrisiko reduzieren', text:'Definieren Sie Alternativen und Notfallpläne für kritische Partner.' });
+  if (metricAvg('cr','retention') === null || metricAvg('cr','retention') < 70) recs.push({ level:'medium', icon:'❤️', title:'Kundenbindung stärken', text:'Verbessern Sie Onboarding und After-Sales. Ziel: >70% Retention für stabile Einnahmen.' });
+  if (metricAvg('rev','wiederkehrend') === null || metricAvg('rev','wiederkehrend') < 40) recs.push({ level:'low', icon:'🔄', title:'Wiederkehrende Umsätze aufbauen', text:'Abonnements, Retainer oder Wartungsverträge erhöhen die Planungssicherheit erheblich.' });
+  return recs.slice(0,5);
+}
+
+function renderBusinessCase() {
+  const fin = getFinancials();
+  const successScore = calcSuccessScore();
+  const { chancen, risiken } = getChancenRisiken();
+  const critPts = getCriticalPoints();
+  const recs = getBCRecs(successScore, fin);
+  const project = document.getElementById('canvas-title').value || 'Unbekanntes Projekt';
+
+  const scoreCol = successScore >= 70 ? '#10B981' : successScore >= 45 ? '#F59E0B' : '#EF4444';
+  const scoreTitle = successScore >= 70 ? 'Hohes Erfolgspotenzial' : successScore >= 45 ? 'Mittleres Potenzial – Optimierung nötig' : 'Kritische Schwächen – Überarbeitung erforderlich';
+
+  const summaryParts = [];
+  if (fin.totalRevenue > 0 && fin.monthlyProfit > 0)
+    summaryParts.push(`Das Geschäftsmodell erwirtschaftet einen monatlichen Gewinn von CHF ${fmt(fin.monthlyProfit)} (ROI: ${Math.round(fin.roi)}%).`);
+  else if (fin.totalRevenue > 0 && fin.monthlyProfit <= 0)
+    summaryParts.push(`Bei Einnahmen von CHF ${fmt(fin.totalRevenue)}/Mt und Kosten von CHF ${fmt(fin.totalCosts)}/Mt resultiert ein monatlicher Verlust von CHF ${fmt(Math.abs(fin.monthlyProfit))}.`);
+  else
+    summaryParts.push('Finanzielle Grundlagen (CHF-Werte) müssen noch in die Canvas-Felder eingetragen werden.');
+  summaryParts.push(`${filledCount()} von 9 Canvas-Bereichen sind mit ${SECTIONS.reduce((t,s)=>t+getEntries(s.id).length,0)} Einträgen ausgefüllt.`);
+  if (chancen.length > 0) summaryParts.push(`Stärken: ${chancen.slice(0,2).map(c=>c.title).join(', ')}.`);
+  if (risiken.length > 0) summaryParts.push(`Risiken: ${risiken.slice(0,2).map(r=>r.title).join(', ')}.`);
+
+  const kpis = [
+    { label:'Differenzierung', val: metricAvg('vp','differenzierung'), unit:'%' },
+    { label:'Kundenbindung',   val: metricAvg('cr','retention'), unit:'%' },
+    { label:'Wachstum',        val: metricAvg('rev','wachstum'), unit:'%' }
+  ].filter(k => k.val !== null);
+
+  document.getElementById('bc-content').innerHTML = `
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:10px;">
+      <div>
+        <h1 style="font-size:22px;font-weight:900;color:var(--gray-900);">📊 Business Case</h1>
+        <p style="font-size:12px;color:var(--gray-400);margin-top:3px;">${escapeHtml(project)} · ${new Date().toLocaleDateString('de-CH')}</p>
+      </div>
+      <button class="btn" onclick="toggleBC()" style="flex-shrink:0;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5m7-7l-7 7 7 7"/></svg>
+        Zum Canvas
+      </button>
+    </div>
+
+    <!-- Executive Summary -->
+    <div class="bc-section">
+      <div class="bc-section-title">🎯 Executive Summary & Erfolgschancen</div>
+      <div class="bc-hero">
+        <div class="bc-score-ring" style="background:${scoreCol};">${successScore}%</div>
+        <div class="bc-score-info">
+          <h2>${scoreTitle}</h2>
+          <p class="sub">Gewichteter Score aus Differenzierung (20%), Marktattraktivität (20%), Finanzen (25%), Kundenbindung (15%), Vollständigkeit (20%)</p>
+          <div class="bc-kpi-chips">
+            ${kpis.map(k => `<span class="bc-kpi-chip" style="background:${scoreCol}22;color:${scoreCol};">${k.label}: ${Math.round(k.val)}${k.unit}</span>`).join('')}
+            ${fin.totalRevenue > 0 ? `<span class="bc-kpi-chip" style="background:#D1FAE5;color:#065F46;">Umsatz: CHF ${fmt(fin.totalRevenue)}/Mt</span>` : ''}
+            ${fin.roi !== null ? `<span class="bc-kpi-chip" style="background:${fin.roi>=0?'#D1FAE5':'#FEE2E2'};color:${fin.roi>=0?'#065F46':'#991B1B'};">ROI: ${Math.round(fin.roi)}%</span>` : ''}
+          </div>
+        </div>
+      </div>
+      <div class="bc-summary-text">${summaryParts.join(' ')}</div>
+    </div>
+
+    <!-- Financial Model -->
+    <div class="bc-section">
+      <div class="bc-section-title">💶 Finanzmodell (monatlich in CHF)</div>
+      ${fin.totalCosts === 0 && fin.totalRevenue === 0
+        ? `<div class="bc-empty-fin">⚠️ Noch keine CHF-Werte erfasst.<br><span style="font-size:12px;">Tragen Sie bei Kosten- und Einnahmefeldern CHF-Beträge ein, um ROI und Break-even zu berechnen.</span></div>`
+        : `<div class="bc-fin-grid">
+            <div class="bc-fin-col rev">
+              <h4>💚 Einnahmen / Monat</h4>
+              ${Object.entries(fin.revBreakdown).map(([k,v]) => `<div class="bc-fin-row"><span class="flabel">${k}</span><span class="fval">CHF ${fmt(v)}</span></div>`).join('') || '<div style="font-size:11px;color:var(--gray-400);padding:4px;">Keine erfasst</div>'}
+              <div class="bc-fin-total"><span>Gesamt Einnahmen</span><span>CHF ${fmt(fin.totalRevenue)}</span></div>
+            </div>
+            <div class="bc-fin-col cost">
+              <h4>🔴 Kosten / Monat</h4>
+              ${Object.entries(fin.costBreakdown).map(([k,v]) => `<div class="bc-fin-row"><span class="flabel">${k}</span><span class="fval">CHF ${fmt(v)}</span></div>`).join('') || '<div style="font-size:11px;color:var(--gray-400);padding:4px;">Keine erfasst</div>'}
+              <div class="bc-fin-total"><span>Gesamt Kosten</span><span>CHF ${fmt(fin.totalCosts)}</span></div>
+            </div>
+           </div>
+           <div class="bc-roi-strip">
+             <div class="bc-roi-cell">
+               <div class="bc-roi-val" style="color:${fin.monthlyProfit>=0?'var(--green)':'var(--red)'};">CHF ${fin.monthlyProfit>=0?'':'-'}${fmt(Math.abs(fin.monthlyProfit))}</div>
+               <div class="bc-roi-label">Monatlicher Gewinn/Verlust</div>
+             </div>
+             <div class="bc-roi-cell">
+               <div class="bc-roi-val" style="color:${fin.roi!==null&&fin.roi>=0?'var(--green)':'var(--red)'};">${fin.roi!==null?Math.round(fin.roi)+'%':'–'}</div>
+               <div class="bc-roi-label">ROI monatlich</div>
+             </div>
+             <div class="bc-roi-cell">
+               <div class="bc-roi-val" style="color:${fin.annualProfit>=0?'var(--green)':'var(--red)'};">CHF ${fin.annualProfit>=0?'':'-'}${fmt(Math.abs(fin.annualProfit))}</div>
+               <div class="bc-roi-label">Jahresgewinn/-verlust</div>
+             </div>
+             <div class="bc-roi-cell">
+               <div class="bc-roi-val">${fin.monthlyProfit>0?Math.ceil(fin.totalCosts/fin.monthlyProfit)+' Mt':'–'}</div>
+               <div class="bc-roi-label">Break-even (Monatskosten)</div>
+             </div>
+           </div>`
+      }
+    </div>
+
+    <!-- Chancen & Risiken -->
+    <div class="bc-section">
+      <div class="bc-section-title">⚖️ Chancen & Risiken</div>
+      <div class="bc-cr-grid">
+        <div class="bc-cr-col chancen">
+          <h4>✅ Chancen (${chancen.length})</h4>
+          ${chancen.length > 0
+            ? chancen.map(c => `<div class="bc-cr-item chance"><span class="cr-icon">✓</span><div class="cr-text"><strong>${c.title}</strong>${c.text}</div></div>`).join('')
+            : '<p class="bc-cr-empty">Noch keine Chancen identifiziert – mehr Kennzahlen erfassen.</p>'}
+        </div>
+        <div class="bc-cr-col risiken">
+          <h4>⚠️ Risiken (${risiken.length})</h4>
+          ${risiken.length > 0
+            ? risiken.map(r => `<div class="bc-cr-item risiko"><span class="cr-icon">!</span><div class="cr-text"><strong>${r.title}</strong>${r.text}</div></div>`).join('')
+            : '<p class="bc-cr-empty">Keine Risiken identifiziert – gute Ausgangslage!</p>'}
+        </div>
+      </div>
+    </div>
+
+    <!-- Canvas Overview -->
+    <div class="bc-section">
+      <div class="bc-section-title">🗺️ Canvas im Überblick</div>
+      <div class="bc-canvas-grid">
+        ${SECTIONS.map(s => {
+          const sc = scoreSection(s.id);
+          const c = scoreColor(sc);
+          const sEntries = getEntries(s.id);
+          return `
+            <div class="bc-ci">
+              <div class="bc-ci-head">
+                <span class="bc-ci-icon">${s.icon}</span>
+                <span class="bc-ci-title">${s.title}</span>
+                <span class="bc-ci-score" style="background:${c}22;color:${c};">${sc}%</span>
+              </div>
+              ${sEntries.length > 0
+                ? `<ul class="bc-ci-entries">
+                    ${sEntries.slice(0,4).map(e => `<li>${escapeHtml(e.text||'–')}</li>`).join('')}
+                    ${sEntries.length > 4 ? `<li style="color:var(--gray-400)">+${sEntries.length-4} weitere…</li>` : ''}
+                   </ul>`
+                : '<p class="bc-ci-empty">Noch leer</p>'}
+            </div>`;
+        }).join('')}
+      </div>
+    </div>
+
+    <!-- Critical Points -->
+    ${critPts.length > 0 ? `
+    <div class="bc-section">
+      <div class="bc-section-title">🔍 Kritische Punkte</div>
+      <div class="bc-rec-list">
+        ${critPts.map(p => `
+          <div class="bc-rec-item ${p.level}">
+            <span class="bc-rec-icon">${p.icon}</span>
+            <div class="bc-rec-body"><strong>${p.title}</strong>${p.text}</div>
+          </div>`).join('')}
+      </div>
+    </div>` : ''}
+
+    <!-- Recommendations -->
+    <div class="bc-section">
+      <div class="bc-section-title">🚀 Handlungsempfehlungen</div>
+      <div class="bc-rec-list">
+        ${recs.map((r,i) => `
+          <div class="bc-rec-item ${r.level}">
+            <span class="bc-rec-icon">${r.icon}</span>
+            <div class="bc-rec-body">
+              <strong>${i+1}. ${r.title}</strong>${r.text}
+            </div>
+          </div>`).join('')}
+      </div>
+      <p class="bc-footnote">Empfehlungen regelbasiert aus Ihren Kennzahlen abgeleitet · Fäh Consulting Business Canvas</p>
+    </div>
+  `;
+}
+
+// =============================================================================
+// PERSIST
+// =============================================================================
 function scheduleAutoSave() {
   if (saveTimer) clearTimeout(saveTimer);
   saveTimer = setTimeout(saveData, 1200);
@@ -1561,29 +1403,21 @@ function scheduleAutoSave() {
 
 function saveData() {
   const data = {
-    v: 3,
+    v: 4,
     title: document.getElementById('canvas-title').value,
     savedAt: new Date().toISOString(),
-    sections: {},
-    metrics: {}
+    entries: {}
   };
   SECTIONS.forEach(s => {
-    const el = document.getElementById('ta-' + s.id);
-    data.sections[s.id] = el ? el.value : '';
-    if (s.metrics) {
-      data.metrics[s.id] = {};
-      s.metrics.forEach(m => {
-        const mel = document.getElementById(`mx-${s.id}-${m.key}`);
-        data.metrics[s.id][m.key] = mel ? mel.value : '';
-      });
-    }
+    data.entries[s.id] = getEntries(s.id).map(e => ({
+      id: e.id, text: e.text, metrics: { ...e.metrics }
+    }));
   });
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
     const ind = document.getElementById('save-indicator');
-    ind.classList.add('visible');
-    setTimeout(() => ind.classList.remove('visible'), 2200);
-  } catch (e) { /* storage full */ }
+    if (ind) { ind.classList.add('visible'); setTimeout(() => ind.classList.remove('visible'), 2200); }
+  } catch(e) {}
 }
 
 function loadData() {
@@ -1591,84 +1425,75 @@ function loadData() {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return;
     const data = JSON.parse(raw);
+    if (!data.v || data.v < 4) { localStorage.removeItem(STORAGE_KEY); return; }
     const titleEl = document.getElementById('canvas-title');
     if (data.title && titleEl) titleEl.value = data.title;
-    if (data.sections) {
+    if (data.entries) {
       SECTIONS.forEach(s => {
-        const el = document.getElementById('ta-' + s.id);
-        if (el && data.sections[s.id]) {
-          el.value = data.sections[s.id];
-          updateDot(s.id);
-          updateWordCount(s.id);
-        }
-        if (data.metrics && data.metrics[s.id] && s.metrics) {
-          s.metrics.forEach(m => {
-            const mel = document.getElementById(`mx-${s.id}-${m.key}`);
-            if (mel && data.metrics[s.id][m.key] !== '') {
-              mel.value = data.metrics[s.id][m.key];
-            }
-          });
-        }
+        entries[s.id] = (data.entries[s.id] || []).map(e => ({ ...e, expanded: false }));
+        renderEntries(s.id);
+        updateDot(s.id);
+        updateEntryCount(s.id);
       });
     }
     updateHeaderScore();
-  } catch (e) { /* ignore */ }
+  } catch(e) {}
 }
 
 // =============================================================================
 // EXPORT
 // =============================================================================
 function exportJSON() {
+  const fin = getFinancials();
   const data = {
-    title: document.getElementById('canvas-title').value || 'Business Model Canvas',
-    exportedAt: new Date().toLocaleString('de-DE'),
-    score: overallScore() + '%',
-    sections: {}
+    titel: document.getElementById('canvas-title').value || 'Business Model Canvas',
+    exportiert: new Date().toLocaleString('de-CH'),
+    vollstaendigkeit: overallScore() + '%',
+    erfolgschancen: calcSuccessScore() + '%',
+    finanzmodell: {
+      monatlicheEinnahmen: `CHF ${fmt(fin.totalRevenue)}`,
+      monatlicheKosten: `CHF ${fmt(fin.totalCosts)}`,
+      monatlicherGewinn: `CHF ${fmt(fin.monthlyProfit)}`,
+      roi: fin.roi !== null ? Math.round(fin.roi) + '%' : 'n/a',
+      jahresgewinn: `CHF ${fmt(fin.annualProfit)}`
+    },
+    canvas: {}
   };
   SECTIONS.forEach(s => {
-    const el = document.getElementById('ta-' + s.id);
-    const entry = { text: el ? el.value : '' };
-    if (s.metrics) {
-      s.metrics.forEach(m => {
-        const mel = document.getElementById(`mx-${s.id}-${m.key}`);
-        if (mel && mel.value !== '') entry[`${m.label} (${m.unit})`] = mel.value;
+    data.canvas[s.title] = getEntries(s.id).map(e => {
+      const row = { bezeichnung: e.text, erfolgsbeitrag: (e.metrics.erfolgsbeitrag||50) + '%' };
+      (s.entryFields||[]).forEach(f => {
+        if (e.metrics[f.key] !== undefined && e.metrics[f.key] !== '') {
+          row[f.label + (f.unit ? ' (' + f.unit + ')' : '')] = e.metrics[f.key];
+        }
       });
-    }
-    data.sections[s.title] = entry;
+      return row;
+    });
   });
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = (data.title.replace(/[^a-zA-Z0-9äöüÄÖÜ\s-]/g, '').trim().replace(/\s+/g, '-') || 'bmc') + '.json';
+  a.download = (data.titel.replace(/[^a-zA-Z0-9äöüÄÖÜ\s-]/g,'').trim().replace(/\s+/g,'-') || 'bmc') + '-businesscase.json';
   a.click();
   URL.revokeObjectURL(url);
-  showToast('💾 Canvas exportiert');
+  showToast('💾 Canvas + Business Case exportiert');
 }
 
 // =============================================================================
 // RESET
 // =============================================================================
 function confirmReset() {
-  if (!confirm('Wirklich zurücksetzen?\nAlle Inhalte werden unwiderruflich gelöscht.')) return;
+  if (!confirm('Wirklich zurücksetzen?\nAlle Einträge und Kennzahlen werden unwiderruflich gelöscht.')) return;
   localStorage.removeItem(STORAGE_KEY);
-  SECTIONS.forEach(s => {
-    const el = document.getElementById('ta-' + s.id);
-    if (el) el.value = '';
-    if (s.metrics) {
-      s.metrics.forEach(m => {
-        const mel = document.getElementById(`mx-${s.id}-${m.key}`);
-        if (mel) mel.value = '';
-      });
-    }
-    updateDot(s.id);
-    updateWordCount(s.id);
-  });
+  entries = {};
+  SECTIONS.forEach(s => { renderEntries(s.id); updateDot(s.id); updateEntryCount(s.id); });
   const titleEl = document.getElementById('canvas-title');
   if (titleEl) titleEl.value = '';
   completionShown = false;
   updateHeaderScore();
   if (evalOpen) renderEval();
+  if (bcOpen) { bcOpen = false; document.getElementById('canvas-view').style.display='flex'; document.getElementById('bc-view').classList.remove('open'); document.getElementById('bc-btn').classList.remove('active'); }
   showToast('↺ Canvas zurückgesetzt');
 }
 
@@ -1678,39 +1503,27 @@ function confirmReset() {
 let toastTimer = null;
 function showToast(msg) {
   const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
+  t.textContent = msg; t.classList.add('show');
   if (toastTimer) clearTimeout(toastTimer);
   toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
 }
 
 // =============================================================================
-// KEYBOARD SHORTCUTS
+// KEYBOARD
 // =============================================================================
 document.addEventListener('keydown', e => {
-  // Esc closes modal
   if (e.key === 'Escape') {
     document.getElementById('modal-overlay').classList.remove('open');
+    if (bcOpen) toggleBC();
   }
-  // Ctrl/Cmd + S saves
-  if ((e.ctrlKey || e.metaKey) && e.key === 's') {
-    e.preventDefault();
-    saveData();
-    showToast('✓ Gespeichert');
-  }
-  // Ctrl/Cmd + B toggles eval
-  if ((e.ctrlKey || e.metaKey) && e.key === 'b') {
-    e.preventDefault();
-    toggleEval();
-  }
+  if ((e.ctrlKey||e.metaKey) && e.key === 's') { e.preventDefault(); saveData(); showToast('✓ Gespeichert'); }
+  if ((e.ctrlKey||e.metaKey) && e.key === 'b') { e.preventDefault(); toggleEval(); }
+  if ((e.ctrlKey||e.metaKey) && e.key === 'k') { e.preventDefault(); toggleBC(); }
 });
 
-// Close modal when clicking overlay
 document.getElementById('modal-overlay').addEventListener('click', e => {
   if (e.target === document.getElementById('modal-overlay')) closeModal();
 });
-
-// Auto-save title changes
 document.getElementById('canvas-title').addEventListener('input', scheduleAutoSave);
 
 // =============================================================================
@@ -1719,20 +1532,9 @@ document.getElementById('canvas-title').addEventListener('input', scheduleAutoSa
 function init() {
   renderGrid();
   loadData();
+  // init entries for sections not in storage
+  SECTIONS.forEach(s => { if (!entries[s.id]) { entries[s.id] = []; renderEntries(s.id); } });
   updateHeaderScore();
-  // open eval panel by default if there's existing data
-  const raw = localStorage.getItem(STORAGE_KEY);
-  if (raw) {
-    const d = JSON.parse(raw);
-    const hasContent = d.sections && Object.values(d.sections).some(v => v.trim().length > 0);
-    if (hasContent) {
-      // small delay so layout is painted first
-      setTimeout(() => {
-        evalOpen = false;
-        // don't auto-open, let user decide
-      }, 100);
-    }
-  }
 }
 
 init();
