@@ -483,6 +483,13 @@
       content: ''; flex: 1; height: 1px; background: var(--gray-200);
     }
 
+    .entry-field-wide { grid-column: 1 / -1; }
+    .entry-field-wide input[type="text"] { width: 100%; }
+    .field-hint {
+      grid-column: 1 / -1; font-size: 9px; color: var(--amber);
+      margin-top: 2px; line-height: 1.3; cursor: help;
+    }
+
     /* ===== PRINT ===== */
     @media print {
       :root { --header-height: 0px; }
@@ -619,14 +626,14 @@ const SECTIONS = [
     title: 'Schlüsselaktivitäten', subtitle: 'Key Activities', icon: '⚙️',
     entryPlaceholder: 'Aktivität beschreiben…',
     entryFields: [
+      { key: 'ressource',      label: 'Ressource',       unit: '',     type: 'text',   hint: 'Welche Schlüsselressource führt diese Aktivität aus?' },
       { key: 'zeitaufwand',    label: 'Zeitaufwand',     unit: 'h/Mt', type: 'number', min: 0 },
-      { key: 'kosten',         label: 'Kosten/Mt',       unit: 'CHF',  type: 'number', min: 0, financial: 'cost' },
       { key: 'automatisierbar',label: 'Automatisierbar', unit: '%',    type: 'number', min: 0, max: 100 }
     ],
     guide: {
       description: 'Die wichtigsten Dinge, die Ihr Unternehmen tun muss, damit das Geschäftsmodell funktioniert.',
-      questions: ['Welche Aktivitäten erfordert Ihr Wertangebot?','Welche Aktivitäten sind für Ihre Kanäle nötig?','Welche Aktivitäten generieren Einnahmen?','Produktion, Problemlösung oder Plattform?'],
-      tip: 'Kategorien: Produktion (Herstellung), Problemlösung (Beratung), Plattform/Netzwerk (Betrieb).'
+      questions: ['Welche Ressource (Person/Maschine) führt diese Aktivität aus?','Wie viel Zeit beansprucht sie?','Welche Aktivitäten erfordert Ihr Wertangebot?','Welche Aktivitäten generieren Einnahmen direkt?'],
+      tip: '⚠️ Kosten-Tipp: Personalkosten gehören in Schlüsselressourcen, nicht hier — sonst werden sie doppelt gezählt. Aktivitäten beschreiben WAS getan wird, Ressourcen WER/WAS es kostet.'
     }
   },
   {
@@ -824,8 +831,8 @@ function onEntryChange(sid) {
   if (evalOpen) renderEval();
   if (bcOpen) renderBusinessCase();
   checkCompletion();
-  // Re-render derived sections when their sources change
-  if (['kp','ka','kr','cr','ch'].includes(sid)) renderEntries('cost');
+  // Re-render derived sections when their sources change (ka excluded — costs belong on kr)
+  if (['kp','kr','cr','ch'].includes(sid)) renderEntries('cost');
   if (sid === 'cs') renderEntries('rev');
 }
 
@@ -957,20 +964,26 @@ function renderEntries(sid) {
       <div class="entry-body">
         <div class="entry-fields-grid">
           ${(s.entryFields||[]).map(f => `
-            <div class="entry-field">
+            <div class="entry-field ${f.type==='text'?'entry-field-wide':''}">
               <label>${f.label}</label>
               ${f.type === 'select'
                 ? `<select onchange="updateEntryMetric('${sid}','${e.id}','${f.key}',this.value)">
                      ${(f.options||[]).map(opt => `<option value="${opt}" ${e.metrics[f.key]===opt?'selected':''}>${opt}</option>`).join('')}
                    </select>`
-                : `<input type="number"
-                     value="${e.metrics[f.key]!==undefined && e.metrics[f.key]!=='' ? e.metrics[f.key] : ''}"
-                     ${f.min!==undefined?`min="${f.min}"`:''}
-                     ${f.max!==undefined?`max="${f.max}"`:''}
-                     placeholder="–"
-                     oninput="updateEntryMetric('${sid}','${e.id}','${f.key}',this.value)">`
+                : f.type === 'text'
+                  ? `<input type="text"
+                       value="${escapeAttr(e.metrics[f.key]||'')}"
+                       placeholder="${escapeAttr(f.placeholder||'–')}"
+                       oninput="updateEntryMetric('${sid}','${e.id}','${f.key}',this.value)">`
+                  : `<input type="number"
+                       value="${e.metrics[f.key]!==undefined && e.metrics[f.key]!=='' ? e.metrics[f.key] : ''}"
+                       ${f.min!==undefined?`min="${f.min}"`:''}
+                       ${f.max!==undefined?`max="${f.max}"`:''}
+                       placeholder="–"
+                       oninput="updateEntryMetric('${sid}','${e.id}','${f.key}',this.value)">`
               }
               ${f.unit ? `<span class="unit">${f.unit}</span>` : ''}
+              ${f.hint ? `<div class="field-hint" title="${escapeAttr(f.hint)}">ℹ ${f.hint}</div>` : ''}
             </div>
           `).join('')}
         </div>
@@ -1204,9 +1217,9 @@ function getFinancials() {
   return { costBreakdown, revBreakdown, totalCosts, totalRevenue, monthlyProfit, annualProfit: monthlyProfit*12, roi, revPotential };
 }
 
-// Returns cost subtotals from all source sections (kp, ka, kr, cr, ch)
+// Returns cost subtotals from source sections (kp, kr, cr, ch — NOT ka, costs belong on resources)
 function getDerivedCostItems() {
-  const sourceSids = ['kp','ka','kr','cr','ch'];
+  const sourceSids = ['kp','kr','cr','ch'];
   const items = [];
   SECTIONS.filter(s => sourceSids.includes(s.id)).forEach(s => {
     const cf = (s.entryFields||[]).find(f => f.financial === 'cost');
